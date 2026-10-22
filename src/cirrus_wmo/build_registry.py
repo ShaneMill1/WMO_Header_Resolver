@@ -39,15 +39,15 @@ from pathlib import Path
 
 import pypdf
 
-from nws_notice import (
+from .nws_notice import (
     extract_cccc,
     find_conflicts,
     mark_conflicts,
     parse_html_product_annotations,
     parse_notice,
 )
-from tocgrib2_parm import parse_text, validate
-import registry_db
+from .tocgrib2_parm import parse_text, validate
+from . import registry_db
 
 HERE = Path(__file__).parent
 REGISTRY_DIR = HERE / "registry"

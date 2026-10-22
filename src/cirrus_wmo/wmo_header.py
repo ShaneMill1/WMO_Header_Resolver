@@ -40,7 +40,7 @@ from typing import Optional, Union
 
 import numpy as np
 
-from grib_identity import levels_close, parse_section3, physical_level
+from .grib_identity import levels_close, parse_section3, physical_level
 
 REGISTRY_DIR = Path(__file__).with_name("registry")
 
@@ -317,7 +317,7 @@ def _read_sources(registry_dir: Path) -> list:
     is reconstructed into the same ``LoadedSource(manifest, entries)`` the
     resolver has always consumed, so nothing downstream changes.
     """
-    import registry_db
+    from . import registry_db
 
     db_path = registry_dir / "registry.db"
     if not registry_db.db_exists(db_path):
@@ -351,7 +351,7 @@ def load_registry(
         # Lazy import: build_registry depends on the parser modules, not on this
         # one, so there is no import cycle; the lazy form just keeps the network
         # -touching builder out of the import path for callers that never need it.
-        import build_registry
+        from . import build_registry
 
         print(
             "No registry found; building it once from pinned sources "
@@ -708,6 +708,54 @@ def _pdt_matches(want: dict, entry_pdt: dict) -> Optional[str]:
     return None
 
 
+def _abbrev_source_index(registry: Registry) -> dict:
+    """``{(source_id, abbrev): {(cat, num), ...}}`` for all parm records.
+
+    Built once per registry and memoized on it. Replaces a full re-scan of every
+    grid's entries (with a regex ``desc_abbrev`` per entry) on every single
+    resolve -- that scan dominated profiling (56% of resolve time), and its
+    result depends only on the immutable registry, so it is pure precompute.
+    """
+    idx = getattr(registry, "_abbrev_source_idx", None)
+    if idx is not None:
+        return idx
+    idx = {}
+    for entries in registry.by_grid.values():
+        for e in entries:
+            sid = e.get("source_id")
+            cat = e["pdt"].get("parameterCategory")
+            num = e["pdt"].get("parameterNumber")
+            if sid is None or cat is None or num is None:
+                continue
+            idx.setdefault((sid, desc_abbrev(e["desc"])), set()).add((cat, num))
+    registry._abbrev_source_idx = idx
+    return idx
+
+
+def _by_grid_for_source(registry: Registry, source_id: Optional[str]) -> dict:
+    """``{grid: [entries]}`` restricted to ``source_id`` (or all when None).
+
+    Memoized per (registry, source_id). Replaces rebuilding a per-source
+    filtered copy of every grid's entry list on each ``_match_across_all_grids``
+    call -- the second-largest resolve cost in profiling.
+    """
+    if source_id is None:
+        return registry.by_grid
+    cache = getattr(registry, "_by_grid_src_cache", None)
+    if cache is None:
+        cache = registry._by_grid_src_cache = {}
+    hit = cache.get(source_id)
+    if hit is None:
+        hit = {
+            grid: [e for e in records if e.get("source_id") == source_id]
+            for grid, records in registry.by_grid.items()
+        }
+        # drop grids with no records for this source, to shrink the match loop
+        hit = {g: recs for g, recs in hit.items() if recs}
+        cache[source_id] = hit
+    return hit
+
+
 def _params_for_abbrev_in_source(abbrev: str, registry: Registry, source_id: str):
     """The distinct (cat, num) a source's own parm records use for an abbrev.
 
@@ -716,18 +764,7 @@ def _params_for_abbrev_in_source(abbrev: str, registry: Registry, source_id: str
     map. This is what lets HRRR (standard GRIB2 numbers) and GFS (NCEP local-table
     numbers) use the same abbreviation without colliding.
     """
-    found = set()
-    for entries in registry.by_grid.values():
-        for e in entries:
-            if e.get("source_id") != source_id:
-                continue
-            if desc_abbrev(e["desc"]) != abbrev:
-                continue
-            cat = e["pdt"].get("parameterCategory")
-            num = e["pdt"].get("parameterNumber")
-            if cat is not None and num is not None:
-                found.add((cat, num))
-    return found
+    return set(_abbrev_source_index(registry).get((source_id, abbrev), ()))
 
 
 def _resolve_parameter(short_name: str, registry: Registry,
@@ -873,7 +910,8 @@ def resolve_by_grib_identity(
             picked = _unique_header(hits)
         if picked is not None:
             return _make_header(
-                short_name, picked, yygggg, bbb, match="exact", grid=grid
+                short_name, picked, yygggg, bbb, match="exact", grid=grid,
+                registry=registry,
             )
         if hits:  # still ambiguous after cycle narrowing
             return Unresolved(
@@ -905,7 +943,7 @@ def resolve_by_grib_identity(
 
     hdr = _make_header(
         short_name, picked, yygggg, bbb, match="parameter",
-        grid=None, assigned_grid=picked["grid"],
+        grid=None, assigned_grid=picked["grid"], registry=registry,
     )
     hdr.archive_grid = _describe_grid(s3)
     hdr.alternatives = alts
@@ -936,10 +974,9 @@ def _match_across_all_grids(short_name, want, pdtn, registry, prefer_source=None
     collide, and the global-grid tie-break (meant for the GFS native-grid case)
     would wrongly prefer GFS.
     """
+    by_grid = _by_grid_for_source(registry, prefer_source)
     per_grid: dict = {}
-    for grid, records in registry.by_grid.items():
-        if prefer_source is not None:
-            records = [e for e in records if e.get("source_id") == prefer_source]
+    for grid, records in by_grid.items():
         hits, _ = _match_records(records, want, pdtn)
         picked = _unique_header(hits)
         if picked is not None:
@@ -994,8 +1031,9 @@ def _is_global_grid(s3: dict) -> bool:
     return lon_span >= 359.0 and lat_span >= 179.0
 
 
-def _make_header(short_name, e, yygggg, bbb, match, grid=None, assigned_grid=None):
-    return WMOHeader(
+def _make_header(short_name, e, yygggg, bbb, match, grid=None, assigned_grid=None,
+                 registry=None):
+    hdr = WMOHeader(
         ttaaii=e["ttaaii"],
         cccc=e["cccc"],
         yygggg=yygggg,
@@ -1009,6 +1047,13 @@ def _make_header(short_name, e, yygggg, bbb, match, grid=None, assigned_grid=Non
         match=match,
         assigned_grid=assigned_grid,
     )
+    # Validate CCCC against the XR-09 office directory, like the other resolve
+    # paths. Without this the GRIB2/identity path (used directly by resolve_store,
+    # bypassing the resolve() wrapper) would leave cccc_status at its "no-directory"
+    # default even when the directory is loaded.
+    if registry is not None:
+        hdr.cccc_status = registry.validate_cccc(hdr.cccc)
+    return hdr
 
 
 def resolve_analysis_header(

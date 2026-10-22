@@ -3,14 +3,22 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+
 # Generated registry.
 #
-# Only registry/sources.json is source: it is hand-written and pins every
-# upstream source by tag and sha256. The registry database is build output
-# produced by `python build_registry.py` -- a binary SQLite file, rewritten on
+# Only registry/sources.json (and rtma_urma_headers.json) are source: they are
+# hand-written and pin every upstream source by tag and sha256. The registry
+# database is build output produced by `cirrus-wmo-build-registry` (or
+# `python -m cirrus_wmo.build_registry`) -- a binary SQLite file, rewritten on
 # every build and not meant to be diffed or committed. Rebuild with:
-#   python build_registry.py
-registry/registry.db
+#   cirrus-wmo-build-registry
+src/cirrus_wmo/registry/registry.db
 # Metadata inventory dumps (build output of tools/metadata_inventory.py).
 # Reproducible from the stores; see docs/metadata_gap.md.
 *_meta.json

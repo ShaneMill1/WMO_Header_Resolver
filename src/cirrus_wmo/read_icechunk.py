@@ -31,18 +31,20 @@ import argparse
 import sys
 import warnings
 
-import icechunk
 import numpy as np
-import xarray as xr
 
-from grib_identity import (
+# icechunk / xarray are imported lazily inside the store-opening functions so the
+# CLI can parse arguments and show --help without the optional `store` extra
+# installed (install with: pip install "cirrus_wmo[store]").
+
+from .grib_identity import (
     extract_identity,
     extract_identity_cf,
     is_cf_grib_dataset,
     message_pdt,
 )
-from radar_identity import extract_radar_identity, is_radar_store
-from wmo_header import (
+from .radar_identity import extract_radar_identity, is_radar_store
+from .wmo_header import (
     Unresolved,
     load_registry,
     resolve,
@@ -69,7 +71,10 @@ DOMAIN_KEYWORDS = {
 }
 
 
-def open_store(bucket: str, prefix: str, region: str, branch: str) -> xr.DataTree:
+def open_store(bucket: str, prefix: str, region: str, branch: str) -> "xr.DataTree":
+    import icechunk
+    import xarray as xr
+
     storage = icechunk.s3_storage(
         bucket=bucket, prefix=prefix, region=region, from_env=True
     )
@@ -82,7 +87,10 @@ def open_store(bucket: str, prefix: str, region: str, branch: str) -> xr.DataTre
     )
 
 
-def open_local_store(path: str, branch: str) -> xr.DataTree:
+def open_local_store(path: str, branch: str) -> "xr.DataTree":
+    import icechunk
+    import xarray as xr
+
     storage = icechunk.local_filesystem_storage(path)
     repo = icechunk.Repository.open(storage)
     return xr.open_datatree(
@@ -337,8 +345,13 @@ def main(argv=None) -> int:
             return 2
         return run_grib_cf(dt, registry, prefer, limit=args.limit)
 
-    domain = args.domain or infer_domain(args.prefix)
-    dataset_key = infer_dataset_key(args.prefix)
+    # Domain/dataset heuristics read the store's own location. For a local
+    # store that is --local; only fall back to --prefix for S3 stores. (Using
+    # --prefix unconditionally would misread a local store's domain from the
+    # default S3 prefix.)
+    path_hint = args.local or args.prefix
+    domain = args.domain or infer_domain(path_hint)
+    dataset_key = infer_dataset_key(path_hint)
     print(f"Domain evidence: {domain or 'undetermined'}\n")
 
     n_ok = 0

@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from grib_identity import (
+from cirrus_wmo.grib_identity import (
     extract_identity,
     levels_close,
     message_pdt,

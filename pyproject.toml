@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cirrus_wmo"
+version = "0.1.0"
+description = "Resolve the WMO abbreviated heading for a weather dataset in an icechunk/zarr store."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Shane Mill" }]
+keywords = ["wmo", "weather", "grib2", "nexrad", "icechunk", "zarr", "noaa", "nws"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+
+# Core dependencies. numpy is used throughout the resolver (time/level handling,
+# result shaping); it is light and always required. The store-reading stack
+# (icechunk/xarray/zarr) is lazy-imported and lives in the optional `store`
+# extra so the resolver types and registry layer import without it. boto3 is
+# only needed for the S3 registry loader and lives in the `s3` extra.
+dependencies = [
+    "numpy>=2,<3",
+]
+
+[project.optional-dependencies]
+# Opening icechunk/zarr stores (resolve_store, read_icechunk CLI). Pins are the
+# versions the project is developed and tested against (Python 3.13).
+store = [
+    "icechunk==2.2.2",
+    "xarray==2026.7.0",
+    "zarr==3.4.0",
+]
+# Fetching the prebuilt registry.db from S3 (registry_source.load_registry_from_s3).
+s3 = [
+    "boto3>=1.28",
+]
+# Building the registry from pinned upstream sources (build_registry.py).
+build = [
+    "pypdf==6.19.0",
+]
+# Serving resolved headings as an OGC API - Features collection.
+pygeoapi = [
+    "pygeoapi",
+]
+# Everything needed to run the hermetic test suite.
+dev = [
+    "cirrus_wmo[store,s3,build]",
+    "pytest==9.1.1",
+]
+
+[project.scripts]
+cirrus-wmo = "cirrus_wmo.read_icechunk:main"
+cirrus-wmo-build-registry = "cirrus_wmo.build_registry:main"
+
+[project.urls]
+Homepage = "https://github.com/ShaneMill1/WMO_Header_Generator"
+Repository = "https://github.com/ShaneMill1/WMO_Header_Generator"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Ship the hand-written registry source data (sources.json + the RTMA/URMA
+# header table) inside the package. registry.db is NOT shipped: it is ~68 MB of
+# build output, rebuilt locally by build_registry.py or fetched from S3 by
+# registry_source.py.
+[tool.setuptools.package-data]
+cirrus_wmo = ["registry/sources.json", "registry/rtma_urma_headers.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

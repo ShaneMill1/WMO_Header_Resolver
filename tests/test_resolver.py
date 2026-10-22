@@ -14,9 +14,9 @@ from pathlib import Path
 
 import pytest
 
-import registry_db
+from cirrus_wmo import registry_db
 
-from wmo_header import (
+from cirrus_wmo.wmo_header import (
     REGISTRY_DIR,
     Unresolved,
     WMOHeader,
@@ -387,7 +387,7 @@ class TestAgainstRealRegistry:
         # backfilled from the parm files.
         from collections import Counter
 
-        from wmo_header import GRIB2IO_ABBREV_GAPS
+        from cirrus_wmo.wmo_header import GRIB2IO_ABBREV_GAPS
 
         counts = Counter(real.abbrev_source.values())
         assert counts["grib2io"] > 1000
@@ -423,7 +423,7 @@ class TestAgainstRealRegistry:
         assert real.awips_xref.get("DAA", {}).get("tt") == ["SD"]  # radar QPE
 
     def test_rtma_analysis_header_composed(self, real):
-        from wmo_header import resolve_analysis_header
+        from cirrus_wmo.wmo_header import resolve_analysis_header
 
         r = resolve_analysis_header("TMP", "rtma|2p5|conus", T, real)
         assert isinstance(r, WMOHeader)
@@ -431,21 +431,21 @@ class TestAgainstRealRegistry:
         assert r.cccc == "KWBR"
 
     def test_urma_analysis_header_uses_q(self, real):
-        from wmo_header import resolve_analysis_header
+        from cirrus_wmo.wmo_header import resolve_analysis_header
 
         r = resolve_analysis_header("TMP", "urma|2p5|conus", T, real)
         assert isinstance(r, WMOHeader)
         assert r.ttaaii == "LTQA98"  # Q = 2.5km CONUS URMA
 
     def test_rtma_wind_family_all_map_to_N(self, real):
-        from wmo_header import resolve_analysis_header
+        from cirrus_wmo.wmo_header import resolve_analysis_header
 
         for sn in ("WIND", "WDIR", "GUST"):
             r = resolve_analysis_header(sn, "rtma|2p5|conus", T, real)
             assert isinstance(r, WMOHeader) and r.ttaaii == "LNIA98"
 
     def test_rtma_precip_and_unlisted_params_unresolved(self, real):
-        from wmo_header import resolve_analysis_header
+        from cirrus_wmo.wmo_header import resolve_analysis_header
 
         # APCP deliberately excluded (TIN uses fixed A1, no URMA LEQA98 stated).
         assert isinstance(
@@ -457,7 +457,7 @@ class TestAgainstRealRegistry:
         )
 
     def test_rtma_unknown_domain_unresolved(self, real):
-        from wmo_header import resolve_analysis_header
+        from cirrus_wmo.wmo_header import resolve_analysis_header
 
         assert isinstance(
             resolve_analysis_header("TMP", "rtma|2p5|antarctica", T, real), Unresolved

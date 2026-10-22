@@ -15,8 +15,8 @@ import icechunk
 import numpy as np
 import xarray as xr
 
-from grib_identity import extract_identity, message_pdt
-from wmo_header import Unresolved, WMOHeader, load_registry, resolve
+from .grib_identity import extract_identity, message_pdt
+from .wmo_header import Unresolved, WMOHeader, load_registry, resolve
 
 warnings.filterwarnings("ignore")
 

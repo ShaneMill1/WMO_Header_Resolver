@@ -94,6 +94,71 @@ python -m pytest tests/ -q                       # hermetic tests, no network
 The default MRMS store is on S3 and needs AWS credentials in the environment;
 local stores (e.g. radar on `/efs`) use `--local` and need none.
 
+## pygeoapi provider
+
+The resolver is also packaged as a [pygeoapi](https://pygeoapi.io) *OGC API -
+Features* provider (`pygeoapi_provider/provider.py`), so a store's resolved
+headings can be served over HTTP alongside other collections. Each feature is
+one product occurrence in the store, resolved to its heading (or marked
+unresolved with the reason); features are geometryless (`geometry: null`),
+because a WMO heading identifies a dissemination bulletin, not a point or polygon.
+
+Wire it into a pygeoapi config as a collection. The provider is referenced by its
+dotted path, so no entry in pygeoapi's `PLUGINS` table is needed (pygeoapi
+imports a dotted `name:` directly):
+
+```yaml
+resources:
+  mrms_wmo_headers:
+    type: collection
+    title: MRMS WMO headings
+    description: WMO abbreviated headings resolved for an MRMS icechunk store
+    extents:
+      spatial:
+        bbox: [-180, -90, 180, 90]
+        crs: http://www.opengis.net/def/crs/OGC/1.3/CRS84
+    providers:
+      - type: feature
+        name: cirrus_wmo.pygeoapi_provider.provider.WMOHeaderProvider
+        data: s3://wsupviewer-eks-transfer/edr-api/mrms_v12p2/2025-09/mrms_v12p2-conus_lambert-2025-09.ic
+        id_field: id
+        title_field: heading
+        options:
+          # local: /efs/cirrus_test_data/KTLX_165_0.5_icechunk  # local store instead of S3
+          region: us-east-1
+          branch: main
+          # source: ncep-hrrr-awips   # force model source for a CF-encoded GRIB2 store
+          # domain: conus             # override domain inference
+          cache_ttl_seconds: 300      # cache the resolve result per store
+```
+
+`data` is the store location: an `s3://bucket/prefix` URL (split into bucket +
+prefix) or a local filesystem icechunk path (equivalently `options.local`). The
+provider loads the registry once per worker and caches each store's resolution
+for `cache_ttl_seconds`. It supports the standard Features query parameters:
+`limit`/`offset` paging, `resulttype=hits`, property equality filters, free-text
+`q` (over heading/product/description), `sortby`, and `select-properties`.
+`cirrus_wmo` must be importable on the pygeoapi worker's `PYTHONPATH`.
+
+A representative feature:
+
+```json
+{
+  "type": "Feature",
+  "id": "s3://…/mrms_v12p2-conus_lambert-2025-09.ic::1-precipitation_accumulation_24_hour::MultiSensor_QPE_24H_Pass2::YAUP06 KWNR 301800",
+  "geometry": null,
+  "properties": {
+    "resolved": true,
+    "heading": "YAUP06 KWNR 301800",
+    "ttaaii": "YAUP06", "cccc": "KWNR", "yygggg": "301800",
+    "product": "MultiSensor_QPE_24H_Pass2", "domain": "CONUS",
+    "valid_time": "2025-09-30T18:00:00Z", "match": "exact",
+    "source_id": "nws-mrms-sbn", "source_ref": "MRMS-v12.2-supp",
+    "group": "/1/precipitation_accumulation_24_hour"
+  }
+}
+```
+
 ## Architecture
 
 ![architecture](docs/architecture.png)
@@ -409,6 +474,8 @@ radar and CF-encoded stores that `tocgrib2` does not cover.
 | Path | Role |
 | --- | --- |
 | `read_icechunk.py` | CLI entry point; branches GRIB2-array vs CF-encoded GRIB2 vs radar |
+| `resolve_store.py` | library form of the CLI: resolves a store to structured result dicts (shared by the CLI, the pygeoapi provider, and tests) |
+| `pygeoapi_provider/` | a pygeoapi OGC API - Features provider exposing the resolver as a web service |
 | `grib_identity.py` / `radar_identity.py` | read a store's metadata into a product identity (`grib_identity` handles both the `grib_section3` and CF encodings) |
 | `wmo_header.py` | match an identity to a header, or return `Unresolved` |
 | `build_registry.py` | fetch, verify, and parse the pinned sources into the registry |
@@ -441,7 +508,10 @@ Three tables:
   that document needs.
 - **`entry`**: one row per product-to-heading assignment, belonging to a
   source. Holds the product description and its `TTAAII` / `CCCC` codes. A source
-  has many entries.
+  has many entries. An entry stores **no time**: the `YYGGgg` day/hour/minute is
+  the one field not in the registry, computed from the dataset's own timestamp at
+  resolve time (`TTAAII`/`CCCC` from the row + `YYGGgg` from the data = the
+  heading). The schema diagram above shows this time-stamping step explicitly.
 - **`meta`**: build metadata (versions, checksums).
 
 Each `entry` is stored as a JSON blob rather than fixed columns: the three

@@ -7,7 +7,7 @@ gaining wrong headings.
 
 import pytest
 
-from tocgrib2_parm import (
+from cirrus_wmo.tocgrib2_parm import (
     PDT_4_0,
     PDT_4_8,
     WILDCARD,

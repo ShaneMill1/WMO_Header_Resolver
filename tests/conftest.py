@@ -1,6 +1,6 @@
-"""Make the project modules importable from the test suite."""
+"""Test configuration.
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+cirrus_wmo is imported as an installed package (``pip install -e .[dev]``), so
+no ``sys.path`` manipulation is needed here. This file is kept so pytest treats
+``tests/`` as its rootdir anchor.
+"""

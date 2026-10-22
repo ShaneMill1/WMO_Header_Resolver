@@ -7,7 +7,7 @@ itself on, and annotations scoped by prose the parser cannot interpret.
 
 import pytest
 
-from nws_notice import (
+from cirrus_wmo.nws_notice import (
     expand_product_patterns,
     extract_cccc,
     find_conflicts,

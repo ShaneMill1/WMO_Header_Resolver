@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="860" viewBox="0 0 1480 860" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1010" viewBox="0 0 1480 1010" font-family="Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arr" markerWidth="11" markerHeight="11" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L8,3.5 L0,7 Z" fill="#8a94a6"/>
@@ -7,7 +7,7 @@
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1b2733" flood-opacity="0.12"/>
     </filter>
   </defs>
-  <rect width="1480" height="860" fill="#ffffff"/>
+  <rect width="1480" height="1010" fill="#ffffff"/>
   <style>
     .h1   { fill:#33415c; font-size:19px; font-weight:700; }
     .sub  { fill:#8a94a6; font-size:14px; }
@@ -18,6 +18,7 @@
     .kv   { fill:#1b2733; font-size:12.5px; font-family:'DejaVu Sans Mono',Menlo,monospace; }
     .kvk  { fill:#7a6a86; font-size:12.5px; font-family:'DejaVu Sans Mono',Menlo,monospace; }
     .pill { fill:#55617a; font-size:12px; }
+    .clkk { fill:#935116; font-size:12.5px; font-family:'DejaVu Sans Mono',Menlo,monospace; }
   </style>
 
   <text class="h1"  x="40" y="46">registry.db: the tool's lookup library (one SQLite file, three tables)</text>
@@ -56,7 +57,7 @@
   <text class="kvk" x="782" y="218">kind</text>     <text class="kv" x="900" y="218">"notice"</text>
   <text class="kvk" x="782" y="238">data</text>     <text class="kv" x="900" y="238">{ JSON blob } ↓</text>
   <text class="kv"  x="800" y="260" fill="#55617a">product = MultiSensor_QPE_24H_Pass2, region = CONUS</text>
-  <text class="kv"  x="800" y="280" fill="#145a32">TTAAII = YAUP06   CCCC = KWNR</text>
+  <text class="kv"  x="800" y="280" fill="#145a32">TTAAII = YAUP06   CCCC = KWNR   <tspan fill="#935116">(no time stored)</tspan></text>
 
   <!-- card 2 (radar) peeking -->
   <g filter="url(#soft)">
@@ -77,32 +78,57 @@
   <text class="txt" x="760" y="494" fill="#8a94a6">Each entry's `data` is a JSON blob, not fixed columns: the three kinds (notice / parm / radar) carry</text>
   <text class="txt" x="760" y="514" fill="#8a94a6">different fields, and matching runs in Python over the full dict. An index on entry(source_id) speeds the join.</text>
 
-  <!-- ============ HOW A LOOKUP WORKS ============ -->
-  <text class="tag" x="60" y="560">HOW A LOOKUP WORKS</text>
+  <!-- ============ HOW A HEADER IS GENERATED ============ -->
+  <text class="tag" x="60" y="560">HOW A HEADER IS GENERATED  (codes from the registry + time from the data)</text>
   <g filter="url(#soft)">
-    <rect x="60" y="580" width="1360" height="150" rx="12" fill="#fbfcfe" stroke="#dde3ec"/>
+    <rect x="60" y="580" width="1360" height="300" rx="12" fill="#fbfcfe" stroke="#dde3ec"/>
   </g>
 
-  <!-- step boxes -->
-  <g filter="url(#soft)"><rect x="92" y="612" width="300" height="86" rx="9" fill="#eef2f7" stroke="#8a94a6"/></g>
+  <!-- step 1: dataset -->
+  <g filter="url(#soft)"><rect x="92" y="612" width="300" height="100" rx="9" fill="#eef2f7" stroke="#8a94a6"/></g>
   <text class="lab" x="110" y="640" fill="#1b2733" font-size="14">1. Your dataset</text>
   <text class="txt" x="110" y="662">“I’m MultiSensor_QPE_24H_Pass2,</text>
-  <text class="txt" x="110" y="680">over CONUS, from Sept 30 18:00.”</text>
+  <text class="txt" x="110" y="680">over CONUS, with a</text>
+  <text class="txt" x="110" y="698">timestamp of <tspan class="clkk">2025-09-30T18:00Z</tspan>.”</text>
 
-  <path d="M400 655 h70" fill="none" stroke="#8a94a6" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M400 662 h70" fill="none" stroke="#8a94a6" stroke-width="1.8" marker-end="url(#arr)"/>
 
-  <g filter="url(#soft)"><rect x="486" y="612" width="320" height="86" rx="9" fill="#f4ecf7" stroke="#7d3c98"/></g>
+  <!-- step 2: find row (codes) -->
+  <g filter="url(#soft)"><rect x="486" y="612" width="330" height="100" rx="9" fill="#f4ecf7" stroke="#7d3c98"/></g>
   <text class="lab" x="504" y="640" fill="#4a235a" font-size="14">2. Find the matching entry row</text>
-  <text class="txt" x="504" y="662" fill="#6a4a7a">load the source's entry rows, match on</text>
-  <text class="txt" x="504" y="680" fill="#6a4a7a">product + region inside each `data` dict</text>
+  <text class="txt" x="504" y="662" fill="#6a4a7a">match product + region in each `data`</text>
+  <text class="txt" x="504" y="680" fill="#6a4a7a">dict, then read the codes off the row:</text>
+  <text class="kv"  x="504" y="700" fill="#145a32">TTAAII = YAUP06   CCCC = KWNR</text>
 
-  <path d="M814 655 h70" fill="none" stroke="#8a94a6" stroke-width="1.8" marker-end="url(#arr)"/>
+  <!-- step 3: stamp the time (NEW, explicit) -->
+  <path d="M651 712 v26" fill="none" stroke="#935116" stroke-width="1.8" marker-end="url(#arr)"/>
+  <g filter="url(#soft)"><rect x="486" y="744" width="330" height="104" rx="9" fill="#fdf2e9" stroke="#935116" stroke-width="1.6"/></g>
+  <text class="lab" x="504" y="770" fill="#935116" font-size="14">3. Stamp the time from the data</text>
+  <text class="txt" x="504" y="792" fill="#8a5a2b">the row has no time; YYGGgg is computed</text>
+  <text class="txt" x="504" y="810" fill="#8a5a2b">from the dataset's own timestamp:</text>
+  <text class="clkk" x="504" y="832" font-size="13">2025-09-30T18:00Z → day 30, 18:00 → 301800</text>
 
-  <g filter="url(#soft)"><rect x="900" y="612" width="480" height="86" rx="9" fill="#d5f5e3" stroke="#1e8449" stroke-width="1.6"/></g>
-  <text class="lab" x="920" y="640" fill="#145a32" font-size="14">3. Read TTAAII/CCCC off the row, add the time</text>
-  <text class="kv"  x="920" y="668" fill="#145a32" font-size="15">YAUP06 KWNR 301800</text>
-  <text class="pill" x="1150" y="668" fill="#45745a">↑ codes from row, time from data</text>
+  <!-- merge arrows into output -->
+  <path d="M816 662 C864 662 864 740 908 740" fill="none" stroke="#7d3c98" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M816 796 C864 796 864 760 908 760" fill="none" stroke="#935116" stroke-width="1.8" marker-end="url(#arr)"/>
 
-  <text class="sub" x="60" y="784">If no entry row matches, the tool says so and explains why; it never makes a label up. That "no label" answer is</text>
-  <text class="sub" x="60" y="806">often correct: plenty of products are simply never broadcast, so they genuinely have no routing label.</text>
+  <!-- step 4: assembled heading, decomposed -->
+  <g filter="url(#soft)"><rect x="912" y="700" width="476" height="118" rx="9" fill="#d5f5e3" stroke="#1e8449" stroke-width="1.6"/></g>
+  <text class="lab" x="932" y="728" fill="#145a32" font-size="14">4. Assemble the WMO heading</text>
+  <text class="kv mono" x="932" y="762" fill="#145a32" font-size="20" letter-spacing="2">YAUP06 KWNR 301800</text>
+  <!-- decomposition: codes from the row (green), time from the data (brown) -->
+  <text class="mono" x="932" y="784" font-size="14" letter-spacing="2"><tspan fill="#1e8449">YAUP06 KWNR</tspan> <tspan fill="#935116">301800</tspan></text>
+  <text class="pill" x="932"  y="804" fill="#1e8449">↑ from the registry row</text>
+  <text class="pill" x="1130" y="804" fill="#935116">↑ from the data clock</text>
+
+  <!-- invariant callout -->
+  <text class="txt" x="112" y="760" fill="#55617a" font-size="13" font-weight="700">The invariant</text>
+  <text class="txt" x="112" y="782" fill="#8a94a6">TTAAII and CCCC always come from</text>
+  <text class="txt" x="112" y="800" fill="#8a94a6">the registry row; YYGGgg is the only</text>
+  <text class="txt" x="112" y="818" fill="#8a94a6">field derived from the data, and only</text>
+  <text class="txt" x="112" y="836" fill="#8a94a6">a usable timestamp produces a header.</text>
+
+  <text class="sub" x="60" y="930">If no entry row matches, the tool says so and explains why; it never makes a label up. If the dataset carries no usable</text>
+  <text class="sub" x="60" y="952">timestamp, YYGGgg cannot be formed and the result is UNRESOLVED rather than a header with an invented time. That</text>
+  <text class="sub" x="60" y="974">"no label" answer is often correct: plenty of products are simply never broadcast, so they genuinely have no routing label.</text>
 </svg>
