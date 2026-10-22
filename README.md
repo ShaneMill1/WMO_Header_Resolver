@@ -1,6 +1,6 @@
 # cirrus_wmo: WMO abbreviated heading resolver
 
-Repository: https://github.com/ShaneMill1/WMO_Header_Generator
+Repository: https://github.com/ShaneMill1/WMO_Header_Resolver
 
 ## Overview
 
@@ -21,6 +21,36 @@ WMO: YAUP06 KWNR 301800
 
 Supported products: model output (GFS, GEFS, AQM, HRRR), MRMS, RTMA/URMA, and
 NEXRAD radar.
+
+## Used in production: the EDR NWS CIRRUS prototype
+
+`cirrus_wmo` is consumed as a library by `edr-nws-cirrus-prototype`, an NWS EDR
+API prototype serving data available in CIRRUS. It depends on `cirrus_wmo` by
+pinned git tag and calls it once per icechunk store at
+config-generation time to stamp the resolved headings into each EDR collection's
+metadata (under `parameter_names.<PARAM>.wmo`).
+
+The integration surface is two public entry points:
+
+```python
+from cirrus_wmo import resolve_store, registry_source
+
+# (optional) hand the loader a host credential source; defaults to ambient boto3
+registry_source.set_credentials_provider(my_provider)
+
+registry = registry_source.load_registry_from_s3()      # prebuilt registry.db from S3
+results  = resolve_store(local="/path/store.icechunk",  # or bucket=/prefix=
+                         registry=registry,
+                         level_lead_mode="independent")  # see resolve_store docstring
+```
+
+You can see the result live — the `wmo` block on a real collection
+(HRRR cloud ceiling, whose heading's `A2` character steps with forecast hour):
+
+<https://edr-api-c.mdl.nws.noaa.gov/edr/collections/hrrr_cloud_ceiling?f=json>
+
+See the `edr-nws-cirrus-prototype` README for the full wiring (dependency pin,
+credential hook, and the startup → config → request-time flow).
 
 ## The heading
 

@@ -59,8 +59,8 @@ cirrus-wmo = "cirrus_wmo.read_icechunk:main"
 cirrus-wmo-build-registry = "cirrus_wmo.build_registry:main"
 
 [project.urls]
-Homepage = "https://github.com/ShaneMill1/WMO_Header_Generator"
-Repository = "https://github.com/ShaneMill1/WMO_Header_Generator"
+Homepage = "https://github.com/ShaneMill1/WMO_Header_Resolver"
+Repository = "https://github.com/ShaneMill1/WMO_Header_Resolver"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
