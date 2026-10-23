@@ -21,6 +21,73 @@ WMO: YAUP06 KWNR 301800
 
 Supported: model output (GFS, GEFS, AQM, HRRR), MRMS, RTMA/URMA, and NEXRAD radar.
 
+## Installation
+
+Python 3.13 is recommended (what the project is tested against).
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt            # icechunk, xarray, zarr, numpy, pypdf
+pip install -r requirements-dev.txt        # + pytest, to run the tests
+```
+
+`grib2io` is not a dependency: `build_registry.py` fetches and parses its
+parameter tables at build time. Reading S3 stores needs AWS credentials in the
+environment; `--local` stores need none. As an installed package the deps are
+available via extras: `pip install "cirrus_wmo[store]"` (plus `[s3]`, `[build]`,
+`[pygeoapi]`, `[dev]`).
+
+## Usage
+
+You have to say which store to resolve: a local path or an S3 bucket+prefix.
+There is no default store.
+
+```bash
+# The registry builds itself on first run.
+python read_icechunk.py --local /path/to/store.icechunk
+python read_icechunk.py --bucket my-bucket --prefix path/to/store.ic
+python read_icechunk.py --local /path/to/store.icechunk --explain  # show evidence
+#   --source <id> forces the model for a CF-encoded GRIB2 store
+
+python build_registry.py                   # rebuild the registry
+python -m pytest tests/ -q                 # hermetic tests, no network
+```
+
+Store type (GRIB2-array / CF-encoded GRIB2 / NEXRAD radar) is detected
+automatically.
+
+## Results at a glance
+
+| Product | Result | Why |
+| --- | --- | --- |
+| MRMS SBN product (e.g. 24-h QPE) | ✅ exact `YAUP06 KWNR 301800` | assigned a header in the MRMS SBN notices |
+| RTMA/URMA field in the TINs | ✅ exact `LTIA98 KWBR 312300` | header pieces published in the NWS TINs |
+| NEXRAD L3 SBN product (e.g. 165 DHC) | ✅ exact `SDUS8 KTLX 081617` | listed in the NOAAPort radar table |
+| GFS/GEFS native 0.25° | ⚠️ parameter-level `YHPY99 KWBC` | native grid not disseminated; AWIPS-grid header with a caveat |
+| HRRR native 3 km (CF-encoded) | ⚠️ parameter-level `YHCA73 KWBY` | same, against HRRR's `KWBY` headers |
+| RTMA/URMA field not in the TINs | ❌ unresolved | no NWS record assigns it a header |
+| NEXRAD L3 not on the SBN (167/168) | ❌ unresolved | real product, never broadcast under a heading |
+| NEXRAD Level II base data | ❌ unresolved | distributed as whole-volume files, never headered |
+
+A ❌ means there's no heading to find, not a coverage gap. Full demo in
+[`docs/demo.md`](docs/demo.md); two samples:
+
+```
+# Parameter-level (HRRR, native 3 km):
+$ python read_icechunk.py --local /efs/cirrus_test_data/HRRR-sample.icechunk --limit 1
+WMO: YHCA73 KWBY 160700
+     product     : HGT
+     match       : parameter-level (see note)
+     note        : NWS assigns this to the field on grid 'hrrr_awips_184_2p5km_lambert';
+                   the archive is the native file grid, not disseminated under a WMO header
+     authority   : ncep-hrrr-awips -> grib2_awips_hrrrf00.184:56
+
+# Unresolved (NEXRAD L3 product 167, not broadcast):
+$ python read_icechunk.py --local /efs/cirrus_test_data/KTLX_167_0.5_icechunk
+UNRESOLVED: HC  (group /KTLX/167_HC)
+     product code 167 is not disseminated on the SBN under a WMO heading
+```
+
 ## How it works
 
 A heading has three parts:
@@ -131,95 +198,6 @@ marked parameter-level with a caveat. There the model has to come from `--source
 unresolved. The two GRIB2 encodings (`grib_section3` array vs. CF metadata) feed
 the same matcher once grid, parameter, level, and forecast are in hand.
 
-## Installation
-
-Python 3.13 is recommended (what the project is tested against).
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt            # icechunk, xarray, zarr, numpy, pypdf
-pip install -r requirements-dev.txt        # + pytest, to run the tests
-```
-
-`grib2io` is not a dependency: `build_registry.py` fetches and parses its
-parameter tables at build time. Reading S3 stores needs AWS credentials in the
-environment; `--local` stores need none. As an installed package the deps are
-available via extras: `pip install "cirrus_wmo[store]"` (plus `[s3]`, `[build]`,
-`[pygeoapi]`, `[dev]`).
-
-## Usage
-
-You have to say which store to resolve: a local path or an S3 bucket+prefix.
-There is no default store.
-
-```bash
-# The registry builds itself on first run.
-python read_icechunk.py --local /path/to/store.icechunk
-python read_icechunk.py --bucket my-bucket --prefix path/to/store.ic
-python read_icechunk.py --local /path/to/store.icechunk --explain  # show evidence
-#   --source <id> forces the model for a CF-encoded GRIB2 store
-
-python build_registry.py                   # rebuild the registry
-python -m pytest tests/ -q                 # hermetic tests, no network
-```
-
-Store type (GRIB2-array / CF-encoded GRIB2 / NEXRAD radar) is detected
-automatically.
-
-## Results at a glance
-
-| Product | Result | Why |
-| --- | --- | --- |
-| MRMS SBN product (e.g. 24-h QPE) | ✅ exact `YAUP06 KWNR 301800` | assigned a header in the MRMS SBN notices |
-| RTMA/URMA field in the TINs | ✅ exact `LTIA98 KWBR 312300` | header pieces published in the NWS TINs |
-| NEXRAD L3 SBN product (e.g. 165 DHC) | ✅ exact `SDUS8 KTLX 081617` | listed in the NOAAPort radar table |
-| GFS/GEFS native 0.25° | ⚠️ parameter-level `YHPY99 KWBC` | native grid not disseminated; AWIPS-grid header with a caveat |
-| HRRR native 3 km (CF-encoded) | ⚠️ parameter-level `YHCA73 KWBY` | same, against HRRR's `KWBY` headers |
-| RTMA/URMA field not in the TINs | ❌ unresolved | no NWS record assigns it a header |
-| NEXRAD L3 not on the SBN (167/168) | ❌ unresolved | real product, never broadcast under a heading |
-| NEXRAD Level II base data | ❌ unresolved | distributed as whole-volume files, never headered |
-
-A ❌ means there's no heading to find, not a coverage gap. Full demo in
-[`docs/demo.md`](docs/demo.md); two samples:
-
-```
-# Parameter-level (HRRR, native 3 km):
-$ python read_icechunk.py --local /efs/cirrus_test_data/HRRR-sample.icechunk --limit 1
-WMO: YHCA73 KWBY 160700
-     product     : HGT
-     match       : parameter-level (see note)
-     note        : NWS assigns this to the field on grid 'hrrr_awips_184_2p5km_lambert';
-                   the archive is the native file grid, not disseminated under a WMO header
-     authority   : ncep-hrrr-awips -> grib2_awips_hrrrf00.184:56
-
-# Unresolved (NEXRAD L3 product 167, not broadcast):
-$ python read_icechunk.py --local /efs/cirrus_test_data/KTLX_167_0.5_icechunk
-UNRESOLVED: HC  (group /KTLX/167_HC)
-     product code 167 is not disseminated on the SBN under a WMO heading
-```
-
-## Use as a library
-
-```python
-from cirrus_wmo import resolve_store, load_registry
-
-registry = load_registry()
-results  = resolve_store(local="/path/store.icechunk", registry=registry)
-# or: resolve_store(bucket="my-bucket", prefix="path/to/store.ic", registry=registry)
-# each result is a StoreResult (heading + provenance, or resolved=False + reasons)
-```
-
-It's also a [pygeoapi](https://pygeoapi.io) OGC API – Features provider
-(`cirrus_wmo.pygeoapi_provider.provider.WMOHeaderProvider`): one geometryless
-feature per product occurrence. Reference it by dotted `name:` in a collection's
-`providers:` (no `PLUGINS` entry needed); `data` is the store location.
-
-`cirrus_wmo` is used as a library by `edr-nws-cirrus-prototype`, an NWS EDR API
-prototype (proof of concept, not a production system) serving data in CIRRUS. It
-calls `resolve_store()` per store and surfaces the headings as EDR collection
-metadata, e.g.
-<https://edr-api-c.mdl.nws.noaa.gov/edr/collections/hrrr_cloud_ceiling?f=json>.
-
 ## Registry & sources
 
 The registry is a single SQLite file (`registry/registry.db`), built once from
@@ -258,6 +236,29 @@ heading source.
 The forward direction of all this — NCEP's `tocgrib2` stamping a heading at
 dissemination — is already solved. This tool runs the lookup in reverse, for
 archived data whose heading was never applied or was stripped off.
+
+## Use as a library
+
+```python
+from cirrus_wmo import resolve_store, load_registry
+
+registry = load_registry()
+results  = resolve_store(local="/path/store.icechunk", registry=registry)
+# or: resolve_store(bucket="my-bucket", prefix="path/to/store.ic", registry=registry)
+# each result is a StoreResult (heading + provenance, or resolved=False + reasons)
+```
+
+It's also a [pygeoapi](https://pygeoapi.io) OGC API – Features provider
+(`cirrus_wmo.pygeoapi_provider.provider.WMOHeaderProvider`): one geometryless
+feature per product occurrence. Reference it by dotted `name:` in a collection's
+`providers:` (no `PLUGINS` entry needed); `data` is the store location.
+
+`cirrus_wmo` is used as a library by `edr-nws-cirrus-prototype`, a proof-of-concept
+NWS EDR API exploring how data of the kind held in CIRRUS could be exposed. It is
+not connected to live CIRRUS and is not a production system; it runs against
+sample icechunk stores. It calls `resolve_store()` per store and surfaces the
+headings as EDR collection metadata, e.g.
+<https://edr-api-c.mdl.nws.noaa.gov/edr/collections/hrrr_cloud_ceiling?f=json>.
 
 ## Project layout
 
