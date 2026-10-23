@@ -10,8 +10,11 @@ specific reason why. The heading cannot be computed from the data; it is a human
 allocation recorded in an authoritative document. The tool resolves it by
 matching the dataset's identity against those documents.
 
+The store to resolve is given explicitly (a local path or an S3 bucket+prefix);
+there is no default store.
+
 ```
-$ python read_icechunk.py
+$ python read_icechunk.py --local /path/to/mrms_store.icechunk
 WMO: YAUP06 KWNR 301800
      product     : MultiSensor_QPE_24H_Pass2
      domain      : CONUS
@@ -22,13 +25,13 @@ WMO: YAUP06 KWNR 301800
 Supported products: model output (GFS, GEFS, AQM, HRRR), MRMS, RTMA/URMA, and
 NEXRAD radar.
 
-## Used in production: the EDR NWS CIRRUS prototype
+## Used by: the EDR NWS CIRRUS prototype
 
 `cirrus_wmo` is consumed as a library by `edr-nws-cirrus-prototype`, an NWS EDR
-API prototype serving data available in CIRRUS. It depends on `cirrus_wmo` by
-pinned git tag and calls it once per icechunk store at
-config-generation time to stamp the resolved headings into each EDR collection's
-metadata (under `parameter_names.<PARAM>.wmo`).
+API **prototype / proof of concept** serving data available in CIRRUS (it is not
+a production system). It depends on `cirrus_wmo` by pinned git tag and calls it
+once per icechunk store at config-generation time to stamp the resolved headings
+into each EDR collection's metadata (under `parameter_names.<PARAM>.wmo`).
 
 The integration surface is two public entry points:
 
@@ -107,11 +110,11 @@ access); local stores via `--local` need none.
 ## Usage
 
 ```bash
-# The registry builds itself on first use.
-python read_icechunk.py                          # default MRMS store (S3)
-python read_icechunk.py --prefix path/to/store.ic --explain
-python read_icechunk.py --local /path/to/radar_store   # local radar store
-python read_icechunk.py --local /path/to/hrrr.icechunk # CF-encoded GRIB2 (HRRR)
+# The registry builds itself on first use. The store to resolve is required:
+# either a local path (--local) or an S3 store (--bucket + --prefix).
+python read_icechunk.py --local /path/to/radar_store        # local radar store
+python read_icechunk.py --local /path/to/hrrr.icechunk      # CF-encoded GRIB2 (HRRR)
+python read_icechunk.py --bucket my-bucket --prefix path/to/store.ic --explain
 #   model source is inferred from the path; override with --source <id>
 
 # Rebuild the registry explicitly (e.g. after editing sources.json).
@@ -307,7 +310,7 @@ All output below is real. Commands use the project's Python environment.
 ### MRMS (GRIB2): resolves
 
 ```
-$ python read_icechunk.py --prefix "edr-api/mrms_v12p2/2025-09/mrms_v12p2-conus_lambert-2025-09.ic" --limit 5
+$ python read_icechunk.py --bucket my-bucket --prefix "mrms_v12p2/2025-09/mrms_v12p2-conus_lambert-2025-09.ic" --limit 5
 WMO: YAUP06 KWNR 301800
      product     : MultiSensor_QPE_24H_Pass2
      description : MultiSensor_QPE_[01,03,06,12,24,48,72]H_Pass2
@@ -318,9 +321,7 @@ WMO: YAUP06 KWNR 301800
 Resolved 1 heading(s); 0 product(s) unresolved.
 ```
 
-This MRMS prefix is also the built-in default, so running `read_icechunk.py` with
-no arguments resolves the same store. Add `--explain` to see the matching evidence
-and the verbatim source text.
+Add `--explain` to see the matching evidence and the verbatim source text.
 
 ### RTMA / URMA (GRIB2 analysis): resolves
 
@@ -328,7 +329,7 @@ Analysis-grid fields that the NWS TINs assign a header to resolve; fields the
 TINs don't cover (cloud ceiling, specific humidity, …) correctly do not.
 
 ```
-$ python read_icechunk.py --prefix "edr-api/rtma2p5_v2p10/2018-01/rtma2p5_v2p10-conus_lambert-2018-01.ic" --limit 5
+$ python read_icechunk.py --bucket my-bucket --prefix "rtma2p5_v2p10/2018-01/rtma2p5_v2p10-conus_lambert-2018-01.ic" --limit 5
 WMO: LTIA98 KWBR 312300
      product     : TMP
      description : temperature analysis
@@ -349,7 +350,7 @@ The archived GFS is on its native global grid, which is not disseminated, so the
 result is a parameter-level match (see the `note` field):
 
 ```
-$ python read_icechunk.py --prefix "edr-api/gfs0p25_v16p3/2021-01-01T00:00/gfs0p25_v16p3-global_latlon-2021-01-01T00:00.ic" --limit 5
+$ python read_icechunk.py --bucket my-bucket --prefix "gfs0p25_v16p3/2021-01-01T00:00/gfs0p25_v16p3-global_latlon-2021-01-01T00:00.ic" --limit 5
 WMO: YHPY99 KWBC 110000
      product     : HGT
      description : HGT      1000 mb

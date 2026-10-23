@@ -13,14 +13,18 @@ A heading is printed only when every field traces to an authoritative record in
 ``registry/``. Anything else prints as UNRESOLVED with the reason -- never a
 partial or guessed heading.
 
+The store to resolve is given explicitly; there is no default store.
+
 Usage::
 
-    python read_icechunk.py                          # MRMS (default S3 store)
-    python read_icechunk.py --prefix <path-to.ic>
-    python read_icechunk.py --local <path-to.icechunk>   # a store on disk
-    python read_icechunk.py --source ncep-hrrr-awips     # force a model source
-    python read_icechunk.py --all-times --all-levels
-    python read_icechunk.py --explain                # show matching evidence
+    # A local-filesystem icechunk store:
+    python read_icechunk.py --local <path-to.icechunk>
+    # An S3 store (bucket + key prefix):
+    python read_icechunk.py --bucket <bucket> --prefix <key-prefix>
+    # Options:
+    python read_icechunk.py --local <path> --source ncep-hrrr-awips  # force model source
+    python read_icechunk.py --local <path> --all-times --all-levels
+    python read_icechunk.py --local <path> --explain                 # show evidence
 
 S3 credentials come from the environment; the store is opened read-only.
 """
@@ -54,9 +58,6 @@ from .wmo_header import (
 
 # The icechunk rust client emits harmless CA-cert warnings on this host.
 warnings.filterwarnings("ignore")
-
-DEFAULT_BUCKET = "wsupviewer-eks-transfer"
-DEFAULT_PREFIX = "edr-api/mrms_v12p2/2025-09/mrms_v12p2-conus_lambert-2025-09.ic"
 
 # Domain keywords recognized in a store prefix. Evidence only: with no keyword the
 # domain stays unknown and name-based matching reports that rather than assuming.
@@ -289,8 +290,16 @@ def select(values: list, want_all: bool, index):
 
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--bucket", default=DEFAULT_BUCKET)
-    p.add_argument("--prefix", default=DEFAULT_PREFIX)
+    # The store to resolve must be given explicitly: an S3 store via
+    # --bucket/--prefix, or a local filesystem store via --local. There is no
+    # default store.
+    p.add_argument("--bucket", default=None,
+                   help="S3 bucket of the icechunk store (use with --prefix).")
+    p.add_argument("--prefix", default=None,
+                   help="S3 key prefix of the icechunk store (use with --bucket).")
+    p.add_argument("--local", default=None,
+                   help="Path to a local-filesystem icechunk store (e.g. a radar "
+                        "store on /efs). Use instead of --bucket/--prefix.")
     p.add_argument("--region", default="us-east-1")
     p.add_argument("--branch", default="main")
     p.add_argument("--domain", default=None, help="Domain override (e.g. conus).")
@@ -298,9 +307,6 @@ def main(argv=None) -> int:
     p.add_argument("--limit", type=int, default=None, help="Stop after N headings.")
     p.add_argument("--all-levels", action="store_true", help="Every vertical level.")
     p.add_argument("--level-index", type=int, default=None)
-    p.add_argument("--local", default=None,
-                   help="Path to a local-filesystem icechunk store (e.g. a radar "
-                        "store on /efs). Bypasses S3.")
     p.add_argument("--source", default=None,
                    help="Registry source id to resolve a CF-encoded GRIB2 store "
                         "against (e.g. ncep-hrrr-awips). Inferred from the path "
@@ -309,6 +315,14 @@ def main(argv=None) -> int:
     g.add_argument("--time-index", type=int, default=None)
     g.add_argument("--all-times", action="store_true")
     args = p.parse_args(argv)
+
+    # Require exactly one store source. No default store: the caller must say
+    # what to read.
+    if args.local and (args.bucket or args.prefix):
+        p.error("use either --local or --bucket/--prefix, not both.")
+    if not args.local and not (args.bucket and args.prefix):
+        p.error("no store given. Pass --local <path>, or --bucket <b> "
+                "--prefix <key> for an S3 store.")
 
     registry = load_registry()
 

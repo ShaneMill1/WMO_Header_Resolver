@@ -74,9 +74,6 @@ except Exception:  # pragma: no cover - environment-dependent
 
 warnings.filterwarnings("ignore")
 
-DEFAULT_BUCKET = "wsupviewer-eks-transfer"
-DEFAULT_PREFIX = "edr-api/mrms_v12p2/2025-09/mrms_v12p2-conus_lambert-2025-09.ic"
-
 # Domain keywords recognized in a store prefix (evidence only; absence leaves the
 # domain unknown rather than assuming one). Mirrors read_icechunk.py.
 DOMAIN_KEYWORDS = {
@@ -487,8 +484,8 @@ def _resolve_grib_array(dt, registry: Registry, domain, dataset_key, store_id,
 
 def resolve_store(
     *,
-    bucket: str = DEFAULT_BUCKET,
-    prefix: str = DEFAULT_PREFIX,
+    bucket: Optional[str] = None,
+    prefix: Optional[str] = None,
     local: Optional[str] = None,
     region: str = "us-east-1",
     branch: str = "main",
@@ -505,10 +502,12 @@ def resolve_store(
 ) -> list:
     """Resolve every product in a store and return a list of ``StoreResult``.
 
-    Pass either ``local`` (a filesystem icechunk path) or ``bucket``/``prefix``
-    (an S3 store). ``source`` forces the model source for a CF-encoded GRIB2
-    store (otherwise inferred from the path). ``registry`` lets a caller reuse a
-    loaded registry across many stores; it is loaded once if omitted.
+    The store to resolve must be given explicitly: pass either ``local`` (a
+    filesystem icechunk path) or both ``bucket`` and ``prefix`` (an S3 store).
+    There is no default store. ``source`` forces the model source for a
+    CF-encoded GRIB2 store (otherwise inferred from the path). ``registry`` lets
+    a caller reuse a loaded registry across many stores; it is loaded once if
+    omitted.
 
     ``max_levels`` / ``max_leads`` cap the per-group fan-out over vertical levels
     and forecast lead-times (CF-encoded stores like HRRR). ``None`` means no cap
@@ -528,8 +527,16 @@ def resolve_store(
     """
     if not _HAVE_ICECHUNK:
         raise RuntimeError(
-            "icechunk/xarray are required to open a store; install the "
-            "cirrus_wmo runtime dependencies (see requirements.txt)."
+            "icechunk/xarray are required to open a store; install them with the "
+            "'store' extra (pip install 'cirrus_wmo[store]')."
+        )
+    # Require exactly one store source; there is no default store.
+    if local and (bucket or prefix):
+        raise ValueError("pass either local= or bucket=/prefix=, not both.")
+    if not local and not (bucket and prefix):
+        raise ValueError(
+            "no store given: pass local=<path>, or both bucket=<b> and "
+            "prefix=<key> for an S3 store."
         )
     if registry is None:
         registry = load_registry()

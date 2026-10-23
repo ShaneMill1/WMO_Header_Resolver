@@ -241,9 +241,12 @@ class WMOHeaderProvider(BaseProvider):
         import importlib
         resolve_store = importlib.import_module("cirrus_wmo.resolve_store")
 
+        # The provider's data location (parsed into self.bucket/self.prefix or
+        # self.local at init) is passed through as-is; resolve_store validates
+        # that exactly one store source is present.
         results = resolve_store.resolve_store(
-            bucket=self.bucket or resolve_store.DEFAULT_BUCKET,
-            prefix=self.prefix or resolve_store.DEFAULT_PREFIX,
+            bucket=self.bucket,
+            prefix=self.prefix,
             local=self.local,
             region=self.region,
             branch=self.branch,
