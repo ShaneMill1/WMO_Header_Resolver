@@ -198,6 +198,9 @@ marked parameter-level with a caveat. There the model has to come from `--source
 unresolved. The two GRIB2 encodings (`grib_section3` array vs. CF metadata) feed
 the same matcher once grid, parameter, level, and forecast are in hand.
 
+For the same path traced function by function through the code, see
+[`docs/CODE_WALKTHROUGH.md`](docs/CODE_WALKTHROUGH.md).
+
 ## Registry & sources
 
 The registry is a single SQLite file (`registry/registry.db`), built once from
