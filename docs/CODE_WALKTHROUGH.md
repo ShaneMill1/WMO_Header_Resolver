@@ -1,9 +1,8 @@
 # Code walkthrough
 
-A developer-level trace of how `cirrus_wmo` turns an icechunk store into a WMO
-heading, function by function. The README explains the *concepts*; this maps them
-to the actual Python so you can answer "what does the code do here." Module paths
-are under `src/cirrus_wmo/`.
+A function-by-function trace of how `cirrus_wmo` turns an icechunk store into a
+WMO heading. The README covers the concepts; this points at the actual Python.
+Module paths are under `src/cirrus_wmo/`.
 
 ## The call graph at a glance
 
@@ -23,10 +22,10 @@ resolve_store()                         resolve_store.py   — open store, pick 
       └─ resolve()                      wmo_header.py       — try notice → TIN → identity
 ```
 
-Everything above `resolve()` is *orchestration* (open the store, walk groups, fan
-out over levels/leads). `resolve()` and the `resolve_by_*` functions are the
-actual matching. Matching runs against in-memory indexes on the `Registry`
-object, never SQL.
+Everything above `resolve()` is orchestration: open the store, walk groups, fan
+out over levels and leads. `resolve()` and the `resolve_by_*` functions do the
+matching, and they match against in-memory indexes on the `Registry` object, not
+SQL.
 
 ---
 
@@ -40,18 +39,18 @@ Signature: `resolve_store(*, bucket=None, prefix=None, local=None, registry=None
    (expensive; callers resolving many stores pass a shared one).
 3. **Open the store** read-only via icechunk → `xarray.DataTree`
    (`open_local_store` / `open_s3_store`). `DataTree` is the tree of groups.
-4. **Pick the path by store *structure*** (not by name):
+4. **Pick the path by store structure**, not by name:
    - `is_radar_store(dt)` → radar path.
    - else any group `is_cf_grib_dataset(...)` → CF-encoded GRIB2 path (HRRR).
    - else → GRIB2-array path (MRMS, GFS, GEFS, AQM, RTMA/URMA).
 
-   This structural branch is why MRMS vs HRRR is never a guess — they are shaped
-   differently on disk.
+   MRMS and HRRR are shaped differently on disk, so this branch never has to
+   guess.
 
-For the CF path only, it resolves the model `source` up front
-(`source=` arg → `infer_model_source(path)`), because a CF store on a native
-grid can't be pinned to a model by its grid alone (see §4). If it can't, it
-raises rather than guesses.
+For the CF path, the model `source` is resolved up front (`source=` arg, else
+`infer_model_source(path)`), because a CF store on a native grid can't be pinned
+to a model by its grid alone (see §4). If it can't be determined, the call raises
+instead of guessing.
 
 ---
 
@@ -59,8 +58,8 @@ raises rather than guesses.
 
 `load_registry()` reads `registry.db` (building it once via `build_registry.py`
 if absent) into a list of `LoadedSource(manifest, entries)`, then constructs a
-`Registry`. The constructor sorts every entry into **the index used to match that
-kind** — this is the key data structure:
+`Registry`. The constructor sorts every entry into the index used to match that
+kind. These indexes are the thing to understand:
 
 | Index (attribute) | Keyed by | Used by |
 | --- | --- | --- |
@@ -72,11 +71,11 @@ kind** — this is the key data structure:
 | `abbrev_param` | abbreviation → `(category, number)` | `_resolve_parameter` |
 | `valid_cccc` | set of office codes | `validate_cccc` |
 
-`abbrev_param` is built in `_build_abbrev_map()`: grib2io tables are
-authoritative, with a **bounded** backfill from parm `DESC` fields for
-abbreviations grib2io lacks. It *raises* (`RegistryError`) if a documented gap
-(`GRIB2IO_ABBREV_GAPS`) stops resolving — drift fails the build instead of
-silently producing wrong identities.
+`abbrev_param` is built in `_build_abbrev_map()`. grib2io tables are
+authoritative; a bounded backfill from parm `DESC` fields covers abbreviations
+grib2io lacks. If a documented gap (`GRIB2IO_ABBREV_GAPS`) stops resolving, it
+raises `RegistryError` so the build fails loudly instead of producing wrong
+identities.
 
 ---
 
@@ -96,12 +95,11 @@ attributes:
 - the level coordinate (found by a `grib_name` marker), `time`,
   `forecast_reference_time` → `model_cycle_hour`, `lead_time`.
 
-**`extract_identity_cf(...)`** (CF/HRRR) reads the *same* identity from a
-different encoding: grid from the CF `spatial_ref` grid-mapping
-(`_section3_from_cf`), surface type from the group `code` attr, levels from
-scaled-value coords, times from `init_time`/`lead_time`. `pdtn` is left unset
-(not recorded per-variable). After this, the two encodings are indistinguishable
-to the matcher.
+**`extract_identity_cf(...)`** (CF/HRRR) reads the same identity from a different
+encoding: grid from the CF `spatial_ref` grid-mapping (`_section3_from_cf`),
+surface type from the group `code` attr, levels from scaled-value coords, times
+from `init_time`/`lead_time`. `pdtn` is left unset (not recorded per-variable).
+Past this point the two encodings look the same to the matcher.
 
 **`extract_radar_identity(ds, root_attrs)`** reads CF/Radial attrs into a
 `RadarIdentity`: `level` (2 or 3, from presence of `product_code`),
@@ -138,36 +136,36 @@ guard: if surviving candidates disagree on `(code, cccc)` → `Unresolved`
 
 ### `resolve_by_grib_identity()` — GFS/GEFS/AQM/HRRR
 
-This is the structured match and the one people ask about:
+The structured match:
 
 1. `_resolve_parameter(short_name, registry, prefer_source)` → `(category, number)`
    from `abbrev_param`. Ambiguous or unknown abbreviation → `Unresolved`.
 2. Build `want` = the PDT fields + `(category, number)`.
-3. **Path 1 — exact.** `identify_grid(section3, registry)` matches the store's
-   grid geometry against each `grid_specs` signature → one named grid (which
-   belongs to one model). `_match_records(by_grid[grid], want, pdtn)` keeps only
-   records whose every pinned PDT field agrees (`_pdt_matches`). `_unique_header`
-   → the hit. Multiple distinct hits → `Unresolved` (ambiguous). Result is
+3. **Path 1, exact.** `identify_grid(section3, registry)` matches the store's
+   grid geometry against each `grid_specs` signature, giving one named grid
+   (which belongs to one model). `_match_records(by_grid[grid], want, pdtn)` keeps
+   records whose every pinned PDT field agrees (`_pdt_matches`); `_unique_header`
+   picks the hit. More than one distinct hit → `Unresolved`. Result is
    `match="exact"`.
-4. **Path 2 — parameter-level fallback.** If the grid isn't a headered grid
+4. **Path 2, parameter-level fallback.** If the grid isn't a headered grid
    (native 3 km / 0.25°), `_match_across_all_grids(..., prefer_source)` searches
    grids for the same parameter/level/forecast. `prefer_source` scopes to one
-   model's records (so HRRR doesn't match GFS's header); a global-grid tie-break
-   handles native GFS; still-ambiguous → `Unresolved`. Result is
+   model's records so HRRR doesn't match GFS's header; a global-grid tie-break
+   handles native GFS; anything still ambiguous → `Unresolved`. Result is
    `match="parameter"` with a caveat.
 
 ### `_pdt_matches(want, entry_pdt)` — the field comparison
 
 Returns `None` (compatible) or the name of the first disagreeing field. Rules:
-- a `None` field in the record is a **wildcard** (record left it `-9999`);
-- a field we have no evidence for is **skipped** (absence ≠ disagreement);
-- **level is compared in physical space** (`physical_level()` reconciles the
-  archive's physical value against the record's scaled value + scale factor).
+- a `None` field in the record is a wildcard (the record left it `-9999`);
+- a field with no evidence is skipped (absence isn't disagreement);
+- level is compared in physical space: `physical_level()` reconciles the
+  archive's physical value against the record's scaled value plus scale factor.
 
 ### `resolve_analysis_header()` — RTMA/URMA
 
-The only *composed* heading: parameter → `T2`, `dataset_key` → `A1`, then
-`ttaaii = T1 + T2 + A1 + A2ii` (T1/A2ii/CCCC fixed per TIN table). Any piece
+The only composed heading: parameter → `T2`, `dataset_key` → `A1`, then
+`ttaaii = T1 + T2 + A1 + A2ii` (T1/A2ii/CCCC are fixed per TIN table). Any piece
 missing → `Unresolved`.
 
 ### `resolve_radar()` — NEXRAD
@@ -183,14 +181,16 @@ store; stamp `yygggg` from `scan_time`. Code not in the table (167/168) →
 
 The per-path helpers wrap each `WMOHeader`/`Unresolved` into a `StoreResult`
 dataclass (`_header_result` / `_unresolved_result`) with a stable `id`,
-provenance, and `resolved` flag, deduplicating identical headings across
-resolution-pyramid groups (`emitted` set). `resolve_store()` returns the list.
-`StoreResult.as_dict()` is the plain-dict form the pygeoapi provider and the EDR
-API consume.
+provenance, and a `resolved` flag, deduplicating identical headings across
+resolution-pyramid groups (the `emitted` set). `resolve_store()` returns the
+list. `StoreResult.as_dict()` is the plain-dict form the pygeoapi provider and
+the EDR API consume.
 
 ---
 
-## Where to look for X
+## Quick reference
+
+Jump straight to the code behind a given question:
 
 | Question | File · function |
 | --- | --- |
