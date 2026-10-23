@@ -51,7 +51,6 @@ order.
 ## 1. Open — `resolve_store()` — `resolve_store.py`
 
 **In:** a store location (`local=`, or `bucket=`+`prefix=`).
-**Out:** an open `xarray.DataTree` and the chosen resolve path.
 
 Signature: `resolve_store(*, bucket=None, prefix=None, local=None, registry=None, ...)`.
 
@@ -74,12 +73,13 @@ For the CF path, the model `source` is resolved up front (`source=` arg, else
 to a model by its grid alone (see §4). If it can't be determined, the call raises
 instead of guessing.
 
+**Out:** an open `xarray.DataTree` and the chosen resolve path.
+
 ---
 
 ## 2. Load the registry — `load_registry()` / `Registry.__init__` (`wmo_header.py`)
 
-**In:** `registry.db`. **Out:** a `Registry` of in-memory indexes, used as an
-input to every Match below. (Done once, not per product.)
+**In:** `registry.db`. (Done once up front, not per product.)
 
 `load_registry()` reads `registry.db` (building it once via `build_registry.py`
 if absent) into a list of `LoadedSource(manifest, entries)`, then constructs a
@@ -102,12 +102,13 @@ grib2io lacks. If a documented gap (`GRIB2IO_ABBREV_GAPS`) stops resolving, it
 raises `RegistryError` so the build fails loudly instead of producing wrong
 identities.
 
+**Out:** a `Registry` of in-memory indexes, used as an input to every Match below.
+
 ---
 
 ## 3. Identify — `grib_identity.py` / `radar_identity.py`
 
-**In:** a group's dataset from the `DataTree`. **Out:** a `ProductIdentity` (or
-`RadarIdentity`) — the small bundle of fields that name the product.
+**In:** a group's dataset from the `DataTree`.
 
 Each per-path helper (`_resolve_grib_array`, `_resolve_grib_cf`,
 `_resolve_radar`) walks `dt.groups`, calls `to_dataset()` on each, and builds an
@@ -133,21 +134,23 @@ Past this point the two encodings look the same to the matcher.
 `RadarIdentity`: `level` (2 or 3, from presence of `product_code`),
 `product_code`, `elevation_angle`, `site_id`, `scan_time`.
 
-Output is a small `ProductIdentity`/`RadarIdentity` dataclass. Everything
-downstream works on it, not the store.
+Everything downstream works on this identity, not the store.
+
+**Out:** a `ProductIdentity` (or `RadarIdentity`) — the small bundle of fields
+that name the product.
 
 ---
 
 ## 4. Match — `wmo_header.py`
 
-**In:** a `ProductIdentity` + the `Registry`. **Out:** a `WMOHeader` (resolved) or
-an `Unresolved` carrying the reasons. This is the stage that turns "what the field
-is" into "what heading it gets."
+**In:** a `ProductIdentity` + the `Registry`.
 
-### `resolve()` — the dispatcher (GRIB2-array path)
+This is the stage that turns "what the field is" into "what heading it gets". It
+runs through one of the `resolve_*` functions below depending on the source kind.
+
+#### `resolve()` — the dispatcher (GRIB2-array path)
 
 **In:** `short_name`, `reference_time`, `domain`/`dataset_key`, GRIB2 `identity`.
-**Out:** a `WMOHeader`, or an `Unresolved` with the reasons from every route tried.
 
 Tries each applicable source kind in order, returns the first `WMOHeader`,
 and accumulates reasons if all fail:
@@ -157,24 +160,26 @@ and accumulates reasons if all fail:
 3. `resolve_by_grib_identity()` if GRIB2 `identity` was supplied.
 
 Any non-match contributes a `[name match]…` / `[identity match]…` reason to the
-final `Unresolved`. On success it sets `cccc_status = validate_cccc(...)`.
+final `Unresolved`. On success it sets `cccc_status = validate_cccc(...)`. The CF
+path calls `resolve_by_grib_identity()` directly (with `prefer_source`); the
+radar path calls `resolve_radar()` directly.
 
-The CF path calls `resolve_by_grib_identity()` directly (with `prefer_source`);
-the radar path calls `resolve_radar()` directly.
+**Out:** a `WMOHeader`, or an `Unresolved` with the reasons from every route tried.
 
-### `resolve_by_product_name()` — MRMS
+#### `resolve_by_product_name()` — MRMS
 
-**In:** `short_name` + `domain`. **Out:** a `WMOHeader`, or `Unresolved`.
+**In:** `short_name` + `domain`.
 
 `normalize_name(short_name)` → `by_product.get(key)` → filter by `domain`. Then
 guard: if surviving candidates disagree on `(code, cccc)` → `Unresolved`
 (ambiguous). Otherwise copy `code`→`ttaaii`, `cccc`→`cccc`, stamp
 `format_yygggg(reference_time)`.
 
-### `resolve_by_grib_identity()` — GFS/GEFS/AQM/HRRR
+**Out:** a `WMOHeader`, or `Unresolved`.
+
+#### `resolve_by_grib_identity()` — GFS/GEFS/AQM/HRRR
 
 **In:** the GRIB2 `identity` (grid `section3`, `pdtn`, PDT fields) + `short_name`.
-**Out:** a `WMOHeader` (`match="exact"` or `"parameter"`), or `Unresolved`.
 
 The structured match:
 
@@ -191,13 +196,13 @@ The structured match:
    (native 3 km / 0.25°), `_match_across_all_grids(..., prefer_source)` searches
    grids for the same parameter/level/forecast. `prefer_source` scopes to one
    model's records so HRRR doesn't match GFS's header; a global-grid tie-break
-   handles native GFS; anything still ambiguous → `Unresolved`. Result is
-   `match="parameter"` with a caveat.
+   handles native GFS; anything still ambiguous → `Unresolved`.
 
-### `_pdt_matches(want, entry_pdt)` — the field comparison
+**Out:** a `WMOHeader` (`match="exact"` or `"parameter"`), or `Unresolved`.
+
+#### `_pdt_matches(want, entry_pdt)` — the field comparison
 
 **In:** the store's wanted PDT (`want`) and one record's PDT (`entry_pdt`).
-**Out:** `None` if they're compatible, else the name of the first field that disagrees.
 
 Rules:
 - a `None` field in the record is a wildcard (the record left it `-9999`);
@@ -205,38 +210,43 @@ Rules:
 - level is compared in physical space: `physical_level()` reconciles the
   archive's physical value against the record's scaled value plus scale factor.
 
-### `resolve_analysis_header()` — RTMA/URMA
+**Out:** `None` if compatible, else the name of the first field that disagrees.
 
-**In:** `short_name` + `dataset_key` (`dataset|res|domain`). **Out:** a composed
-`WMOHeader`, or `Unresolved`.
+#### `resolve_analysis_header()` — RTMA/URMA
+
+**In:** `short_name` + `dataset_key` (`dataset|res|domain`).
 
 The only composed heading: parameter → `T2`, `dataset_key` → `A1`, then
 `ttaaii = T1 + T2 + A1 + A2ii` (T1/A2ii/CCCC are fixed per TIN table). Any piece
 missing → `Unresolved`.
 
-### `resolve_radar()` — NEXRAD
+**Out:** a composed `WMOHeader`, or `Unresolved`.
+
+#### `resolve_radar()` — NEXRAD
 
 **In:** a `RadarIdentity` (`level`, `product_code`, `elevation_angle`, `site_id`,
-`scan_time`). **Out:** a `WMOHeader`, or `Unresolved`.
+`scan_time`).
 
 Level II → `Unresolved` (no heading exists). Level III → `radar_by_code[code]`,
 filter by `elevation_angle`, → one `SDUS<tier>` prefix; `cccc = site_id` from the
 store; stamp `yygggg` from `scan_time`. Code not in the table (167/168) →
 `Unresolved`.
 
+**Out:** a `WMOHeader`, or `Unresolved`.
+
 ---
 
 ## 5. Shape — `resolve_store.py`
 
-**In:** a `WMOHeader` or `Unresolved` per product. **Out:** the list of
-`StoreResult` dicts `resolve_store()` returns.
+**In:** a `WMOHeader` or `Unresolved` per product.
 
 The per-path helpers wrap each `WMOHeader`/`Unresolved` into a `StoreResult`
 dataclass (`_header_result` / `_unresolved_result`) with a stable `id`,
 provenance, and a `resolved` flag, deduplicating identical headings across
-resolution-pyramid groups (the `emitted` set). `resolve_store()` returns the
-list. `StoreResult.as_dict()` is the plain-dict form the pygeoapi provider and
-the EDR API consume.
+resolution-pyramid groups (the `emitted` set). `StoreResult.as_dict()` is the
+plain-dict form the pygeoapi provider and the EDR API consume.
+
+**Out:** the list of `StoreResult` dicts that `resolve_store()` returns.
 
 ---
 
