@@ -27,9 +27,31 @@ out over levels and leads. `resolve()` and the `resolve_by_*` functions do the
 matching, and they match against in-memory indexes on the `Registry` object, not
 SQL.
 
+## The pipeline
+
+It helps to read the code as a chain of stages, where each stage's output is the
+next stage's input:
+
+```
+store location ──▶ [Open]      ──▶ DataTree (groups of variables)
+DataTree       ──▶ [Identify]  ──▶ ProductIdentity (short_name, grid, PDT, time, …)
+ProductIdentity──▶ [Match]     ──▶ WMOHeader  or  Unresolved(reasons)
+WMOHeader      ──▶ [Shape]     ──▶ StoreResult (dict: heading + provenance, or reasons)
+```
+
+Two things the straight line hides. First, the registry is loaded and indexed
+once up front and is an input to every Match (§2). Second, `resolve_store` runs
+Identify→Match→Shape **per product**: it fans out over the store's groups,
+variables, levels, and leads, so the chain below describes one product occurrence
+and the orchestration repeats it. The sections that follow are those stages in
+order.
+
 ---
 
-## 1. Entry point: `resolve_store()` — `resolve_store.py`
+## 1. Open — `resolve_store()` — `resolve_store.py`
+
+**In:** a store location (`local=`, or `bucket=`+`prefix=`).
+**Out:** an open `xarray.DataTree` and the chosen resolve path.
 
 Signature: `resolve_store(*, bucket=None, prefix=None, local=None, registry=None, ...)`.
 
@@ -54,7 +76,10 @@ instead of guessing.
 
 ---
 
-## 2. Registry load + indexing — `load_registry()` / `Registry.__init__` (`wmo_header.py`)
+## 2. Load the registry — `load_registry()` / `Registry.__init__` (`wmo_header.py`)
+
+**In:** `registry.db`. **Out:** a `Registry` of in-memory indexes, used as an
+input to every Match below. (Done once, not per product.)
 
 `load_registry()` reads `registry.db` (building it once via `build_registry.py`
 if absent) into a list of `LoadedSource(manifest, entries)`, then constructs a
@@ -79,7 +104,10 @@ identities.
 
 ---
 
-## 3. Reading identity from the store — `grib_identity.py` / `radar_identity.py`
+## 3. Identify — `grib_identity.py` / `radar_identity.py`
+
+**In:** a group's dataset from the `DataTree`. **Out:** a `ProductIdentity` (or
+`RadarIdentity`) — the small bundle of fields that name the product.
 
 Each per-path helper (`_resolve_grib_array`, `_resolve_grib_cf`,
 `_resolve_radar`) walks `dt.groups`, calls `to_dataset()` on each, and builds an
@@ -110,7 +138,11 @@ downstream works on it, not the store.
 
 ---
 
-## 4. Matching — `wmo_header.py`
+## 4. Match — `wmo_header.py`
+
+**In:** a `ProductIdentity` + the `Registry`. **Out:** a `WMOHeader` (resolved) or
+an `Unresolved` carrying the reasons. This is the stage that turns "what the field
+is" into "what heading it gets."
 
 ### `resolve()` — the dispatcher (GRIB2-array path)
 
@@ -177,7 +209,10 @@ store; stamp `yygggg` from `scan_time`. Code not in the table (167/168) →
 
 ---
 
-## 5. Shaping the result — `resolve_store.py`
+## 5. Shape — `resolve_store.py`
+
+**In:** a `WMOHeader` or `Unresolved` per product. **Out:** the list of
+`StoreResult` dicts `resolve_store()` returns.
 
 The per-path helpers wrap each `WMOHeader`/`Unresolved` into a `StoreResult`
 dataclass (`_header_result` / `_unresolved_result`) with a stable `id`,
