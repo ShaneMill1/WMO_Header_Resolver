@@ -146,6 +146,9 @@ is" into "what heading it gets."
 
 ### `resolve()` — the dispatcher (GRIB2-array path)
 
+**In:** `short_name`, `reference_time`, `domain`/`dataset_key`, GRIB2 `identity`.
+**Out:** a `WMOHeader`, or an `Unresolved` with the reasons from every route tried.
+
 Tries each applicable source kind in order, returns the first `WMOHeader`,
 and accumulates reasons if all fail:
 
@@ -161,12 +164,17 @@ the radar path calls `resolve_radar()` directly.
 
 ### `resolve_by_product_name()` — MRMS
 
+**In:** `short_name` + `domain`. **Out:** a `WMOHeader`, or `Unresolved`.
+
 `normalize_name(short_name)` → `by_product.get(key)` → filter by `domain`. Then
 guard: if surviving candidates disagree on `(code, cccc)` → `Unresolved`
 (ambiguous). Otherwise copy `code`→`ttaaii`, `cccc`→`cccc`, stamp
 `format_yygggg(reference_time)`.
 
 ### `resolve_by_grib_identity()` — GFS/GEFS/AQM/HRRR
+
+**In:** the GRIB2 `identity` (grid `section3`, `pdtn`, PDT fields) + `short_name`.
+**Out:** a `WMOHeader` (`match="exact"` or `"parameter"`), or `Unresolved`.
 
 The structured match:
 
@@ -188,7 +196,10 @@ The structured match:
 
 ### `_pdt_matches(want, entry_pdt)` — the field comparison
 
-Returns `None` (compatible) or the name of the first disagreeing field. Rules:
+**In:** the store's wanted PDT (`want`) and one record's PDT (`entry_pdt`).
+**Out:** `None` if they're compatible, else the name of the first field that disagrees.
+
+Rules:
 - a `None` field in the record is a wildcard (the record left it `-9999`);
 - a field with no evidence is skipped (absence isn't disagreement);
 - level is compared in physical space: `physical_level()` reconciles the
@@ -196,11 +207,17 @@ Returns `None` (compatible) or the name of the first disagreeing field. Rules:
 
 ### `resolve_analysis_header()` — RTMA/URMA
 
+**In:** `short_name` + `dataset_key` (`dataset|res|domain`). **Out:** a composed
+`WMOHeader`, or `Unresolved`.
+
 The only composed heading: parameter → `T2`, `dataset_key` → `A1`, then
 `ttaaii = T1 + T2 + A1 + A2ii` (T1/A2ii/CCCC are fixed per TIN table). Any piece
 missing → `Unresolved`.
 
 ### `resolve_radar()` — NEXRAD
+
+**In:** a `RadarIdentity` (`level`, `product_code`, `elevation_angle`, `site_id`,
+`scan_time`). **Out:** a `WMOHeader`, or `Unresolved`.
 
 Level II → `Unresolved` (no heading exists). Level III → `radar_by_code[code]`,
 filter by `elevation_angle`, → one `SDUS<tier>` prefix; `cccc = site_id` from the
