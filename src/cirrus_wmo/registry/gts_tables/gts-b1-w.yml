@@ -1,0 +1,150 @@
+# B1W: # &table_b1w
+  A:
+    warning: Airmet
+    desc: Airmet
+    topic: weather/experimental/advisories-warnings/aviation
+    metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:aviation
+    index: aviation_warning
+    type: text
+  C:
+    warning: Tropical cyclone
+    desc: Tropical cyclone
+    topic: weather/experimental/advisories-warnings/tropical_cyclone
+    metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:tropical_cyclone
+    index: tropical_cyclone_warning
+    type: SIGMET text
+  E:
+    warning: Tsunami
+    desc: Tsunami
+    topic: ocean/experimental/advisories-warnings/tsunami
+    metadata: urn:wmo:md:us-noaa-nws:ocean:experimental:advisories-warnings:tsunami
+    index: tsunami_warning
+    type: text
+  F:
+    warning: Tornado
+    desc: Tornado
+    topic: weather/experimental/advisories-warnings/tornado
+    metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:tornado
+    index: tornado_warning
+    type: text
+  G:
+    warning: Hydrological river flood
+    desc: Hydrological river flood
+    topic: hydrology/experimental/advisories-warnings/flood
+    metadata: urn:wmo:md:us-noaa-nws:hydrology:experimental:advisories-warnings:flood
+    index: flood_warning
+    # TBL:
+    # regex:
+    # topic: hydrology/experimental/advisories-warnings/flash-flood
+    # metadata: urn:wmo:md:us-noaa-nws:hydrology:experimental:advisories-warnings:flash-flood
+    # index: flash_flood_warning
+    # topic: hydrology/experimental/advisories-warnings/flood-watch
+    # metadata: urn:wmo:md:us-noaa-nws:hydrology:experimental:advisories-warnings:flood-watch
+    # index: flood_watch
+    type: text
+  H:
+    warning: Marine coastal flood
+    desc: Marine coastal flood
+    topic: weather/maritime-safety-information/coastal-flood-advisory
+    metadata: urn:wmo:md:us-noaa-nws:weather:maritime-safety-information:coastal-flood-advisory
+    index: coastal_flood_advisory
+    # TB:
+    # regex:
+    # topic: weather/maritime-safety-information/small-craft-advisory
+    # metadata: urn:wmo:md:us-noaa-nws:weather:maritime-safety-information:small-craft-advisory
+    # index: small_craft_advisory
+    # topic: weather/maritime-safety-information/special-marine-warning
+    # metadata: urn:wmo:md:us-noaa-nws:weather:maritime-safety-information:special-marine-warning
+    # index: special-marine-warning
+    # topic: weather/maritime-safety-information/high-surf-advisory
+    # metadata: urn:wmo:md:us-noaa-nws:weather:maritime-safety-information:high-surf-advisory
+    # index: high_surf_advisory
+    # topic: weather/maritime-safety-information/beach-hazard-advisory
+    # metadata: urn:wmo:md:us-noaa-nws:weather:maritime-safety-information:beach-hazard-advisory
+    # index: beach_hazard_advisory
+    # topic: weather/maritime-safety-information/squall-warning
+    # metadata: urn:wmo:md:us-noaa-nws:weather:maritime-safety-information:squall-warning
+    # index: squall_warning
+    type: text
+  O:
+    warning: Other
+    desc: Other
+    type: text
+  S:
+    warning: SIGMET
+    desc: SIGMET
+    topic: weather/experimental/advisories-warnings/sigmet/convective
+    metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:sigmet:convective
+    index: convective_weather_warning
+    # TB:
+    # regex:
+    # topic: weather/experimental/advisories-warnings/sigmet/non-convective
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:sigmet:non-convective
+    # index: non_convective_weather_warning
+    # topic: weather/experimental/advisories-warnings/sigmet/severe-turbulence
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:sigmet:severe-turbulence
+    # index: severe_turbulence_warning
+    type: text
+  T:
+    warning: Tropical cyclone typhoon or hurricane
+    desc: Tropical cyclone typhoon or hurricane
+    topic: weather/experimental/advisories-warnings/cyclone
+    metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:cyclone
+    index: cyclone_warning
+    # TB:
+    # regex:
+    # topic: weather/experimental/advisories-warnings/cyclone
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:cyclone
+    # index: cyclone_advisory
+    # topic: weather/experimental/advisories-warnings/cyclone/subjective-forecast
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:cyclone:subjective-forecast
+    # index: cyclone_subjective_forecast
+    type: text
+  U:
+    warning: Severe thunderstorm
+    desc: Severe thunderstorm
+    topic: weather/experimental/advisories-warnings/severe-thunderstorm
+    metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:severe-thunderstorm
+    index: severe_thunderstorm_warning
+    type: text
+  V:
+    warning: Volcanic ash clouds SIGMET
+    desc: Volcanic ash clouds SIGMET
+    topic: atmospheric-composition/advisories-warnings/volcanic-activity
+    metadata: urn:wmo:md:us-noaa-nws:atmospheric-composition:advisories-warnings:volcanic-activity
+    index: volcanic_activity_warning
+    type: text
+  W:
+    warning: Warnings and weather summary
+    desc: Warnings and weather summary
+    topic: weather/experimental/advisories-warnings/winter-storm
+    metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:winter-storm
+    index: winter_storm_warning
+    # TBL:
+    # regex:
+    # topic: weather/experimental/advisories-warnings/airport-weather
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:airport-weather
+    # index: airport_weather_warning
+    # topic: weather/experimental/advisories-warnings/fire-weather
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:fire-weather
+    # index: fire_weather_warning
+    # topic: weather/experimental/advisories-warnings/tornado-watch
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:tornado-watch
+    # index: tornado_watch_warning
+    # topic: weather/experimental/advisories-warnings/sea-waters
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:sea-waters
+    # index: sea_waters_warning
+    # topic: weather/experimental/advisories-warnings/storm-surge
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:storm-surge
+    # index: storm_surge_warning
+    # topic: weather/experimental/advisories-warnings/winter-storm
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:winter-storm
+    # index: winter_storm_warning
+    # topic: weather/experimental/advisories-warnings/winter-storm
+    # metadata: urn:wmo:md:us-noaa-nws:weather:experimental:advisories-warnings:winter-storm
+    # index: winter_storm_warning
+
+
+
+
+    type: text

@@ -1,0 +1,33 @@
+# C2: A1="W" Ocean, A1="V" Mobile, A2 &table_c2
+  WA:
+    geopoint: Area between 30° N - 60° S, 035° W - 070° E
+  WB:
+    geopoint: Area between 90° N - 05° N, 070° E - 180° E
+  WC:
+    geopoint: Area between 05° N - 60° S, 120° W - 035° W
+  WD:
+    geopoint: Area between 90° N - 05° N, 180° W - 035° W
+  WE:
+    geopoint: Area between 05° N - 60° S, 070° E - 120° W
+  WF:
+    geopoint: Area between 90° N - 30° N, 035° W - 070° E
+  WJ:
+    geopoint: Area between 60° S
+  WX:
+    geopoint: More than one area
+  VA:
+    geopoint: Area between 30° N - 60° S, 035° W - 070° E
+  VB:
+    geopoint: Area between 90° N - 05° N, 070° E - 180° E
+  VC:
+    geopoint: Area between 05° N - 60° S, 120° W - 035° W
+  VD:
+    geopoint: Area between 90° N - 05° N, 180° W - 035° W
+  VE:
+    geopoint: Area between 05° N - 60° S, 070° E - 120° W
+  VF:
+    geopoint: Area between 90° N - 30° N, 035° W - 070° E
+  VJ:
+    geopoint: Area between 60° S
+  VX:
+    geopoint: More than one area

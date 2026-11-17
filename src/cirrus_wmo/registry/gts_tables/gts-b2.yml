@@ -1,0 +1,79 @@
+# B2: # &table_b2
+  A:
+    name: Radar data
+    type: TBD
+  B:
+    name: Cloud
+    type: TBD
+  C:
+    name: Vorticity
+    type: TBD
+  D:
+    name: Thickness relative topography
+    type: TBD
+  E:
+    name: Precipitation
+    type: TBD
+  F:
+    name: Unassigned
+    type: TBD
+  G:
+    name: Divergence
+    type: TBD
+  H:
+    name: Height
+    type: TBD
+  I:
+    name: Unassigned
+    type: TBD
+  J:
+    name: Wave height + combinations
+    type: TBD
+  K:
+    name: Swell height + combinations
+    type: TBD
+  L:
+    name: Unassigned
+    type: TBD
+  M:
+    name: For national use
+    type: TBD
+  N:
+    name: Radiation
+    type: TBD
+  O:
+    name: Vertical velocity
+    type: TBD
+  P:
+    name: Pressure
+    type: TBD
+  Q:
+    name: Web bulb potential temperature
+    type: TBD
+  R:
+    name: Relative humidity
+    type: TBD
+  S:
+    name: Unassigned
+    type: TBD
+  T:
+    name: Temperature
+    type: TBD
+  U:
+    name: Eastward wind component
+    type: TBD
+  V:
+    name: Northward wind component
+    type: TBD
+  W:
+    name: Wind
+    type: TBD
+  X:
+    name: Unassigned
+    type: TBD
+  Y:
+    name: Unassigned
+    type: TBD
+  Z:
+    name: Unassigned
+    type: TBD

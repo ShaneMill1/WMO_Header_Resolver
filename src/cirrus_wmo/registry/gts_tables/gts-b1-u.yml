@@ -1,0 +1,189 @@
+# TEMP: &temp_tbl # '(TT|UU|XX|II)(AA|BB|CC|DD)'
+  "TTAA":
+    index: temp_features
+    topic: "data/core/weather/surface-based-observations/temp"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp"
+    desc: Upper level pressure, temperature, humidity and wind data from FM35 Temp messages
+    code_form: fm35
+  "TTBB":
+    index: temp_features
+    topic: "data/core/weather/surface-based-observations/temp"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp"
+    desc: Upper level pressure, temperature, humidity and wind data from FM35 Temp messages
+    code_form: fm35
+  "TTCC":
+    index: temp_features
+    topic: "data/core/weather/surface-based-observations/temp"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp"
+    desc: Upper level pressure, temperature, humidity and wind data from FM35 Temp messages
+    code_form: fm35
+  "TTDD":
+    index: temp_features
+    topic: "data/core/weather/surface-based-observations/temp"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp"
+    desc: Upper level pressure, temperature, humidity and wind data from FM35 Temp messages
+    code_form: fm35
+  "UUAA":
+    index: temp_ship_features
+    topic: "data/core/weather/surface-based-observations/temp-ship"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-ship"
+    desc: Upper level pressure, temperature, humidity and wind data from FM36 ship messages
+    code_form: fm36
+  "UUBB":
+    index: temp_ship_features
+    topic: "data/core/weather/surface-based-observations/temp-ship"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-ship"
+    desc: Upper level pressure, temperature, humidity and wind data from FM36 ship messages
+    code_form: fm36
+  "UUCC":
+    index: temp_ship_features
+    topic: "data/core/weather/surface-based-observations/temp-ship"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-ship"
+    desc: Upper level pressure, temperature, humidity and wind data from FM36 ship messages
+    code_form: fm36
+  "UUDD":
+    index: temp_ship_features
+    topic: "data/core/weather/surface-based-observations/temp-ship"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-ship"
+    desc: Upper level pressure, temperature, humidity and wind data from FM36 ship messages
+    code_form: fm36
+  "XXAA":
+    index: temp_drop_features
+    topic: "data/core/weather/surface-based-observations/temp-drop"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-drop"
+    desc: Upper level pressure, temperature, humidity and wind data from FM37 Temp Drop messages
+    code_form: fm37
+  "XXBB":
+    index: temp_drop_features
+    topic: "data/core/weather/surface-based-observations/temp-drop"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-drop"
+    desc: Upper level pressure, temperature, humidity and wind data from FM37 Temp Drop messages
+    code_form: fm37
+  "XXCC":
+    index: temp_drop_features
+    topic: "data/core/weather/surface-based-observations/temp-drop"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-drop"
+    desc: Upper level pressure, temperature, humidity and wind data from FM37 Temp Drop messages
+    code_form: fm37
+  "XXDD":
+    index: temp_drop_features
+    topic: "data/core/weather/surface-based-observations/temp-drop"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-drop"
+    desc: Upper level pressure, temperature, humidity and wind data from FM37 Temp Drop messages
+    code_form: fm37
+  "IIAA":
+    index: temp_mobile_features
+    topic: "data/core/weather/surface-based-observations/temp-mobile"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-mobile"
+    desc: Upper level pressure, temperature, humidity and wind data from FM38 Temp Mobile messages
+    code_form: fm38
+  "IIBB":
+    index: temp_mobile_features
+    topic: "data/core/weather/surface-based-observations/temp-mobile"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-mobile"
+    desc: Upper level pressure, temperature, humidity and wind data from FM38 Temp Mobile messages
+    code_form: fm38
+  "IICC":
+    index: temp_mobile_features
+    topic: "data/core/weather/surface-based-observations/temp-mobile"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-mobile"
+    desc: Upper level pressure, temperature, humidity and wind data from FM38 Temp Mobile messages
+    code_form: fm38
+  "IIDD":
+    index: temp_mobile_features
+    topic: "data/core/weather/surface-based-observations/temp-mobile"
+    metadata: "urn:wmo:md:us-noaa-nws:surface-based-observations:temp-mobile"
+    desc: Upper level pressure, temperature, humidity and wind data from FM38 Temp Mobile messages
+    code_form: fm38
+
+# B1U: # &table_b1u
+  A:
+    upperair: Aircraft reports FM 41 CODAR
+    desc: Aircraft reports FM 41 CODAR, ICAO AIREP
+    type: TBD
+  B:
+    upperair: Unkown A_UBUS31KKCI
+    desc: Unkown A_UBUS31KKCI
+    type: TBD
+  D:
+    upperair: Aircraft reports FM 42 AMDAR
+    desc: Aircraft reports FM 42 AMDAR
+    type: TBD
+  E:
+    upperair: Upper-level pressure
+    desc: Upper-level pressure,temperature,humidity & wind Part D 
+    type: FM 35 TEMP/FM 36 TEMP SHIP/FM 38 TEMP MOBIL
+    regex: '(TT|UU|XX|II)(AA|BB|CC|DD)'
+#    TBL: *temp_tbl
+  F:
+    upperair: Upper-level pressure
+    desc: Upper-level pressure,tempeature,humidity & wind Parts C & D National & bilateral option
+    type: FM 35 TEMP/FM 36 TEMP SHIP/FM 38 TEMP MOBIL
+    regex: '(TT|UU|XX|II)(AA|BB|CC|DD)'
+#    TBL: *temp_tbl
+  G:
+    upperair: Upper-wind Part B
+    desc: Upper-wind Part B
+    type: FM 32 PILOT/FM 33 PILOT SHIP/FM 34 PILOT MOBIL
+  H:
+    upperair: Upper-wind Part C
+    desc: Upper-wind Part C
+    type: FM 32 PILOT/FM 33 PILOT SHIP/FM 34 PILOT MOBIL
+  I:
+    upperair: Upper-wind Parts A 
+    desc: Upper-wind Parts A & B National & bilateral option
+    type: FM 32 PILOT/FM 33 PILOT SHIP/FM 34 PILOT MOBIL
+  K:
+    upperair: Upper-level pressure
+    desc: Upper-level pressure,temperature,humidity & wind Part B
+    type: FM 35 TEMP/FM 36 TEMP SHIP/FM 38 TEMP MOBIL
+    regex: '(TT|UU|XX|II)(AA|BB|CC|DD)'
+#    TBL: *temp_tbl
+  L:
+    upperair: Upper-level pressure
+    desc: Upper-level pressure,temperature,humidity & wind Part C
+    type: FM 35 TEMP/FM 36 TEMP SHIP/FM 38 TEMP MOBIL
+  M:
+    upperair: Upper-level pressure
+    desc: Upper-level pressure,temperature,humidity & wind Parts A & B National & bilateral option
+    type: FM 35 TEMP/FM 36 TEMP SHIP/FM 38 TEMP MOBIL
+    regex: '(TT|UU|XX|II)(AA|BB|CC|DD)'
+#    TBL: *temp_tbl
+  N:
+    upperair: Rocketsonde reports
+    desc: Rocketsonde reports
+    type: FM 39 ROCOB/FM 40 ROCOB SHIP
+  P:
+    upperair: Upper-wind Part A
+    desc: Upper-wind Part A
+    type: FM 32 PILOT/FM 33 PILOT SHIP/FM 34 PILOT MOBIL
+  Q:
+    upperair: Upper-wind Part D
+    desc: Upper-wind Part D
+    type: FM 32 PILOT/FM 33 PILOT SHIP/FM 34 PILOT MOBIL
+  R:
+    upperair: Aircraft reports
+    desc: Aircraft reports
+    type: [NATIONAL]
+  S:
+    upperair: Upper-level pressure
+    desc: Upper-level pressure,temperature,humidify & wind
+    type: Part A FM 35 TEMP/FM 36 TEMP SHIP/FM 38 TEMP MOBIL
+    regex: '(TT|UU|XX|II)(AA|BB|CC|DD)'
+#    TBL: *temp_tbl
+  T:
+    upperair: Aircraft reports
+    desc: Aircraft reports
+    type: FM 41 CODAR
+  X:
+    upperair: Miscellaneous
+    desc: Miscellaneous
+    type: text
+  Y:
+    upperair: Upper-wind Parts C 
+    desc: Upper-wind Parts C & D National & bilateral option
+    type: FM 32 PILOT/FM 33PILOT SHIP/FM 34PILOT MOBIL
+  Z:
+    upperair: Upper-level pressure
+    desc: Upper-level pressure,temperature,humidity & wind from a sonde released by carrier balloon or aircraft Parts A,B,C,D
+    type: FM 37 TEMP D

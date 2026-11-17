@@ -1,0 +1,20 @@
+# B7MSG: # &table_b7msg
+  BM:
+    mimetype: text/plain
+  BI:
+    mimetype: application/octet-stream
+  AA:
+    type: administrative message
+    priority: 4
+  BB:
+    type: service message
+    priority: 1
+  RR:
+    type: request for GTS messages
+    priority: 2
+  RQ:
+    type: request to database
+    priority: 2
+  DA:
+    type: data message
+    priority: 2

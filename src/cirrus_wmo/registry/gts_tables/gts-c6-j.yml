@@ -1,0 +1,65 @@
+# C6J: # &table_c6j
+  OI:
+    product: Sea ice
+  OS:
+    product: Sea surface and below soundings
+  OT:
+    product: Sea surface temperature
+  OW:
+    product: Sea surface waves
+  OX:
+    product: Other sea environmetal
+  OZ:
+    product: Mixed collection of oceanographic types
+  SA:
+    product: 'Surface area forecast (e.g. airway)'
+  SM:
+    product: 'Surface forecast (e.g. MOS)'
+  SP:
+    product: 'Forecast amendments (e.g. airways)'
+  SR:
+    product: Hydrologic forecast
+  SS:
+    product: 'Forecast amendments (TAF)'
+  ST:
+    product: 'Aerodrome forecast (TAF)'
+  SX:
+    product: Other surface forecasts
+  SZ:
+    product: Mixed collection of forecast types
+  UA:
+    product: Forecast at single levels
+  UB:
+    product: Binary coded SIGWX, Embedded Cimulonimbus
+  UC:
+    product: Binary coded SIGWX, Clear-air turbulence
+  UF:
+    product: Binary dcoded SIGWX, Fronts
+  UN:
+    product: Binary coded SIGWX, Other SIGWX parameters
+  UO:
+    product: Binary coded SIGWX, Turbulence
+  US:
+    product: Forecast soundings
+  UT:
+    product: Binary coded SIGWX, Icing/Tropopause
+  UV:
+    product: Binary coded SIGWX, Tropical storms, sandstorms, volcanoes
+  UW:
+    product: Binary coded SIGWX, High-level winds
+  UX:
+    product: Other upper air forecasts
+  UZ:
+    product: Mixed collection of forecast types
+  TE:
+    product: Tsunami
+  TH:
+    product: Hurricane, typhoon, tropical storm warning
+  TS:
+    product: Severe weather, SIGMET
+  TT:
+    product: Tornado warning
+  TX:
+    product: Other warnings
+  TZ:
+    product: Mixed collection of warnings

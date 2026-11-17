@@ -1,0 +1,565 @@
+# C1: # A1A2 Designator
+  AA:
+    country: 'Antarctic'
+  AB:
+    country: 'Albania'
+  AC:
+    country: 'Arctic'
+  AE:
+    country: 'South-East Asia'
+  AF:
+    country: 'Africa'
+  AG:
+    country: 'Argentina'
+  AH:
+    country: 'Afghanistan'
+  AI:
+    country: 'Ascension Island'
+  AJ:
+    country: 'Azerbaijan (Republic of)'
+  AK:
+    country: 'Alaska'
+  AL:
+    country: 'Algeria'
+  AM:
+    country: 'Central Africa'
+  AN:
+    country: 'Angola'
+  AO:
+    country: 'West Africa'
+  AP:
+    country: 'Southern Africa'
+  AS:
+    country: 'Asia'
+  AT:
+    country: 'Antigua / St. Kitts & British islands in the vicinity'
+  AU:
+    country: 'Australia'
+  AW:
+    country: 'Near East'
+  AX:
+    country: 'Arabian Sea area'
+  AY:
+    country: 'Armenia (Republic of)'
+  AZ:
+    country: 'Azores Islands'
+  BA:
+    country: 'Bahamas'
+  BC:
+    country: 'Botswana'
+  BD:
+    country: 'Brunei Darussalam'
+  BE:
+    country: 'Bermuda'
+  BG:
+    country: 'Bosnia & Herzegovina'
+  BH:
+    country: 'Belize'
+  BI:
+    country: 'Burundi'
+  BJ:
+    country: 'Benin'
+  BK:
+    country: 'Banks Islands'
+  BM:
+    country: 'Myanmar (Burma)'
+  BN:
+    country: 'Bahrain'
+  BO:
+    country: 'Bolivia'
+  BQ:
+    country: 'Baltic Sea area'
+  BR:
+    country: 'Barbados'
+  BU:
+    country: 'Bulgaria'
+  BV:
+    country: 'Bouvet Island'
+  BW:
+    country: 'Bangladesh'
+  BX:
+    country: 'Belgium / Luxembourg'
+  BY:
+    country: 'Belarus (Republic of)'
+  BZ:
+    country: 'Brazil'
+  CA:
+    country: 'Caribbean & Central America'
+  CD:
+    country: 'Chad'
+  CE:
+    country: 'Central African Republic'
+  CG:
+    country: 'Congo'
+  CH:
+    country: 'Chile'
+  CI:
+    country: 'China'
+  CM:
+    country: 'Cameroon'
+  CN:
+    country: 'Canada'
+  CO:
+    country: 'Colombia'
+  CR:
+    country: 'Canary Islands (Spain) / islands in the vicinity'
+  CS:
+    country: 'Costa Rica'
+  CT:
+    country: 'Canton Island'
+  CU:
+    country: 'Cuba'
+  CV:
+    country: 'Cape Verde Islands'
+  CY:
+    country: 'Cyprus'
+  CZ:
+    country: 'Czech Republic'
+  DJ:
+    country: 'Djibouti'
+  DL:
+    country: 'Germany'
+  DN:
+    country: 'Denmark'
+  DO:
+    country: 'Dominica'
+  DR:
+    country: 'Dominican Republic'
+  DY:
+    country: 'Democratic Yemen'
+  EA:
+    country: 'East Africa'
+  EC:
+    country: 'East China Sea area'
+  EE:
+    country: 'Eastern Europe'
+  EG:
+    country: 'Egypt'
+  EM:
+    country: 'Middle Europe'
+  EN:
+    country: 'Northern Europe'
+  EO:
+    country: 'Estonia'
+  EQ:
+    country: 'Ecuador'
+  ER:
+    country: 'United Arab Emirates'
+  ES:
+    country: 'El Salvador'
+  ET:
+    country: 'Ethiopia'
+  EU:
+    country: 'Europe'
+  EW:
+    country: 'Western Europe'
+  FA:
+    country: 'Faeroes Islands'
+  FE:
+    country: 'Far East'
+  FG:
+    country: 'French Guiana'
+  FI:
+    country: 'Finland'
+  FJ:
+    country: 'Fiji Islands'
+  FK:
+    country: 'Falkland Islands (Malvinas)'
+  FP:
+    country: 'Saint Pierre Island & Miquelon'
+  FR:
+    country: 'France'
+  FW:
+    country: 'Wallis and Futuna Islands'
+  GA:
+    country: 'Gulf of Alaska area'
+  GB:
+    country: 'Gambia'
+  GC:
+    country: 'Cayman Islands'
+  GD:
+    country: 'Grenada'
+  GE:
+    country: 'Gough Island'
+  GG:
+    country: 'Georgia (Republic of)'
+  GH:
+    country: 'Ghana'
+  GI:
+    country: 'Gibraltar'
+  GL:
+    country: 'Greenland'
+  GM:
+    country: 'Guam Island'
+  GN:
+    country: 'Guinea'
+  GO:
+    country: 'Gabon'
+  GQ:
+    country: 'Equatorial Guinea'
+  GR:
+    country: 'Greece'
+  GU:
+    country: 'Guatemala'
+  GW:
+    country: 'Guinea-Bissau'
+  GX:
+    country: 'Gulf of America area'
+  GY:
+    country: 'Guyana'
+  HA:
+    country: 'Haiti'
+  HE:
+    country: 'St. Helena Island'
+  HK:
+    country: 'Hong Kong'
+  HO:
+    country: 'Honduras'
+  HU:
+    country: 'Hungary'
+  HV:
+    country: 'Burkina Faso'
+  HW:
+    country: 'Hawaiian Islands'
+  IC:
+    country: 'Comoros'
+  ID:
+    country: 'Indonesia'
+  IE:
+    country: 'Ireland'
+  IL:
+    country: 'Iceland'
+  IN:
+    country: 'India'
+  IO:
+    country: 'Indian Ocean area'
+  IQ:
+    country: 'Iraq'
+  IR:
+    country: 'Iran'
+  IS:
+    country: 'Israel'
+  IV:
+    country: 'Cote dIvoire'
+  IY:
+    country: 'Italy'
+  JD:
+    country: 'Jordan'
+  JM:
+    country: 'Jamaica'
+  JP:
+    country: 'Japan'
+  KA:
+    country: 'Caroline Islands'
+  KB:
+    country: 'Kiribati'
+  KG:
+    country: 'Kyrgyzstan (Republic of)'
+  KI:
+    country: 'Christmas Islands'
+  KK:
+    country: 'Cocos Islands'
+  KN:
+    country: 'Kenya / Guadeloupe / other French islands in the vicinity'
+  KO:
+    country: 'Korea (Republic of) / islands in the vicinity'
+  KP:
+    country: 'Cambodia'
+  KR:
+    country: 'Democratic Peoples Republic of Korea'
+  KU:
+    country: 'Cook Island'
+  KW:
+    country: 'Kuwait'
+  KY:
+    country: 'Kyrgyzstan (Republic of)'
+  KZ:
+    country: 'Kazakhstan (Republic of)'
+  LA:
+    country: 'Lao Peoples Democratic Republic'
+  LB:
+    country: 'Lebanon'
+  LC:
+    country: 'Saint Lucia'
+  LI:
+    country: 'Liberia'
+  LJ:
+    country: 'Slovenia'
+  LN:
+    country: 'Southern Line Islands'
+  LS:
+    country: 'Lesotho'
+  LT:
+    country: 'Lithuania'
+  LV:
+    country: 'Latvia'
+  LY:
+    country: 'Libyan Arab Jamahiriya'
+  MA:
+    country: 'Mauritius'
+  MB:
+    country: 'Marion Island'
+  MC:
+    country: 'Morocco'
+  MD:
+    country: 'Madeira Island'
+  ME:
+    country: 'Eastern Mediterranean area'
+  MF:
+    country: 'Saint-Martin / Saint-Bartholomew'
+  MG:
+    country: 'Madagascar'
+  MH:
+    country: 'Marshall Islands'
+  MI:
+    country: 'Mali'
+  MJ:
+    country: 'Former Yugoslav Republic of Macedonia'
+  ML:
+    country: 'Malta'
+  MM:
+    country: 'Mediterranean area'
+  MN:
+    country: 'St. Maarten / St. Eustatius & Saba'
+  MO:
+    country: 'Mongolia'
+  MP:
+    country: 'Central Mediterranean'
+  MQ:
+    country: 'Western Mediterranean'
+  MR:
+    country: 'Martinique Island'
+  MS:
+    country: 'Malaysia'
+  MT:
+    country: 'Mauritania'
+  MU:
+    country: 'Macao'
+  MV:
+    country: 'Maldives Islands'
+  MW:
+    country: 'Malawi'
+  MX:
+    country: 'Mexico'
+  MY:
+    country: 'Mariana Islands'
+  MZ:
+    country: 'Mozambique'
+  NA:
+    country: 'North America'
+  NC:
+    country: 'New Caledonia Island'
+  NG:
+    country: 'Papua New Guinea'
+  NI:
+    country: 'Nigeria'
+  NK:
+    country: 'Nicaragua'
+  NL:
+    country: 'Netherlands'
+  NM:
+    country: 'Namibia'
+  NO:
+    country: 'Norway'
+  NP:
+    country: 'Nepal'
+  NR:
+    country: 'Niger'
+  NT:
+    country: 'North Atlantic area'
+  NU:
+    country: 'Netherlands Antilles (Aruba, Bonaire, Curacao)'
+  NV:
+    country: 'Vanuatu'
+  NW:
+    country: 'Nauru Island'
+  NZ:
+    country: 'New Zealand'
+  OC:
+    country: 'Oceania'
+  OH:
+    country: 'Sea of Okhotsk'
+  OM:
+    country: 'Oman'
+  OR:
+    country: 'South Orkney Islands'
+  OS:
+    country: 'Austria'
+  PA:
+    country: 'Pacific area'
+  PE:
+    country: 'Persian area'
+  PF:
+    country: 'French Polynesia Islands'
+  PH:
+    country: 'Philippines'
+  PI:
+    country: 'Phoenix Islands'
+  PK:
+    country: 'Pakistan'
+  PL:
+    country: 'Poland'
+  PM:
+    country: 'Panama'
+  PN:
+    country: 'North Pacific area'
+  PO:
+    country: 'Portugal'
+  PQ:
+    country: 'Western North Pacific'
+  PR:
+    country: 'Peru'
+  PS:
+    country: 'South Pacific area'
+  PT:
+    country: 'Pitcairn Island'
+  PU:
+    country: 'Puerto Rico'
+  PW:
+    country: 'Western Pacific area'
+  PY:
+    country: 'Paraguay'
+  PZ:
+    country: 'Eastern Pacific area'
+  QT:
+    country: 'Qatar'
+  RA:
+    country: 'Russia (East)'
+  RE:
+    country: 'Reunion and associated islands'
+  RH:
+    country: 'Croatia'
+  RM:
+    country: 'Republic of Moldova'
+  RO:
+    country: 'Romania'
+  RS:
+    country: 'Russia (West)'
+  RW:
+    country: 'Rwanda'
+  SA:
+    country: 'South America'
+  SB:
+    country: 'Sri Lanka'
+  SC:
+    country: 'Seychelles Islands'
+  SD:
+    country: 'Saudi Arabia'
+  SE:
+    country: 'Southern Ocean area'
+  SG:
+    country: 'Senegal'
+  SI:
+    country: 'Somalia'
+  SJ:
+    country: 'Sea of Japan area'
+  SK:
+    country: 'Sarawak'
+  SL:
+    country: 'Sierra Leone'
+  SM:
+    country: 'Suriname'
+  SN:
+    country: 'Sweden'
+  SO:
+    country: 'Solomon Islands'
+  SP:
+    country: 'Spain'
+  SQ:
+    country: 'Slovakia'
+  SR:
+    country: 'Singapore'
+  SS:
+    country: 'South China Sea area'
+  ST:
+    country: 'South Atlantic area'
+  SU:
+    country: 'Sudan'
+  SV:
+    country: 'Swaziland'
+  SW:
+    country: 'Switzerland'
+  SX:
+    country: 'Santa Cruz Island'
+  SY:
+    country: 'Syria'
+  SZ:
+    country: 'Spitzbergen Islands'
+  TC:
+    country: 'Tristan da Cunha'
+  TD:
+    country: 'Trinidad and Tobago'
+  TG:
+    country: 'Togo'
+  TH:
+    country: 'Thailand'
+  TI:
+    country: 'Turks and Caicos Islands'
+  TK:
+    country: 'Tokelau Islands'
+  TM:
+    country: 'Timor'
+  TN:
+    country: 'Tanzania (United Republic of)'
+  TO:
+    country: 'Tonga'
+  TP:
+    country: 'Sao Tome and Principe'
+  TR:
+    country: 'Turkmenistan (Republic of)'
+  TS:
+    country: 'Tunisia'
+  TU:
+    country: 'Turkey'
+  TV:
+    country: 'Tuvalu'
+  TZ:
+    country: 'Tajikistan (Republic of)'
+  UG:
+    country: 'Uganda'
+  UK:
+    country: 'United Kingdom'
+  UR:
+    country: 'Ukraine'
+  US:
+    country: 'United States of America'
+  UY:
+    country: 'Uruguay'
+  UZ:
+    country: 'Uzbekistan (Republic of)'
+  VG:
+    country: 'St. Vincent and the Grenadines'
+  VI:
+    country: 'Virgin Islands'
+  VN:
+    country: 'Venezuela'
+  VS:
+    country: 'Vietnam'
+  XE:
+    country: 'Eastern hemisphere'
+  XN:
+    country: 'Northern hemisphere'
+  XS:
+    country: 'Southern hemisphere'
+  XT:
+    country: 'Tropical belt'
+  XW:
+    country: 'Western hemisphere'
+  XX:
+    country: 'For use when others are not appropriate'
+  YE:
+    country: 'Yemen'
+  YG:
+    country: 'Yugoslavia'
+  ZA:
+    country: 'South Africa'
+  ZB:
+    country: 'Zambia'
+  ZM:
+    country: 'Western Samoa'
+  ZR:
+    country: 'Zaire'
+  ZS:
+    country: 'American Samoa'
+  ZW:
+    country: 'Zimbabwe'

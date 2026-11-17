@@ -1,0 +1,117 @@
+# T1:  #GTS Table-A
+  A:
+    name: analyses
+    T2: gts-b1-a.yml
+    A1A2: gts-c1.yml
+  B:
+    name: service message
+    T1T2: gts-b7-mesg.yml
+    A1A2: gts-b7-mesg.yml
+    ii: '01'
+  C:
+    name: climate
+    T2: gts-b1-c.yml
+    A1A2: gts-c1.yml
+    T1T2: gts-nnn
+  D:
+    name: grid point
+    T2: gts-b2.yml
+    A1: gts-c3.yml
+    A2: gts-c4.yml
+    ii: gts-d2.yml
+  E:
+    name: satellite image
+    T2: gts-b5.yml
+    A1A2: gts-c1.yml
+  F:
+    name: forecast
+    T2: gts-b1-f.yml
+    A1A2: gts-c1.yml
+    ii: gts-d3-fa.yml
+    T1T2: gts-nnn.yml
+  G:
+    name: grid point
+    T2: gts-b2.yml
+    A1: gts-c3.yml
+    A2: gts-c4.yml
+    ii: gts-d2.yml
+  H:
+    name: grid point grib
+    T2: gts-b2.yml
+    A1: gts-c3.yml
+    A2: gts-c4.yml
+    ii: gts-d2.yml
+  I:
+    name: bufr
+    T2: gts-b3-ij.yml
+    T2A1: gts-c6-i.yml
+    A2: gts-c3.yml
+    T1T2: gts-nnn.yml
+  J:
+    name: forecast bufr
+    T2: gts-b3-ij.yml
+    T2A1: gts-c6-j.yml
+    A2: gts-c4.yml
+    ii: gts-d2.yml
+  K:
+    name: crex
+  N:
+    name: notice
+    T2: gts-b1-n.yml
+    A1A2: gts-c1.yml
+  O:
+    name: ocean
+    T2: gts-b4.yml
+    A1: gts-c3.yml
+    A2: gts-c4.yml
+    ii: gts-d1.yml
+  P:
+    name: pictoral
+    T2: gts-b6.yml
+    A1: gts-c3.yml
+    T1T2: gts-nnn.yml
+  Q:
+    name: pictoral regional
+    T2: gts-b6.yml
+    A1: gts-c3.yml
+    A2: gts-c5.yml
+  S:
+    name: surface
+    T2: gts-b1-s.yml
+    A1A2: gts-c1.yml
+    T1T2: gts-nnn.yml
+#    A1A2M: gts-c2.yml
+  T:
+    name: satellite
+    T2: gts-b1-t.yml
+    A1: gts-c3.yml
+    A2: gts-c4.yml
+    T1T2: gts-nnn.yml
+  U:
+    name: upper air
+    T2: gts-b1-u.yml
+    A1A2: gts-c1.yml
+#    A1A2M: gts-c2.yml
+    ii: gts-d3-ua.yml
+    T1T2: gts-nnn.yml
+  V:
+    name: national data
+    A1A2: gts-c1.yml 
+  W:
+    name: warnings
+    T2: gts-b1-w.yml
+    A1A2: gts-c1.yml
+    T1T2: gts-nnn.yml
+  X:
+    name: grid regional
+    T2: gts-b2.yml
+    A1: gts-c3.yml
+    ii: gts-d2.yml
+    T1T2: gts-nnn.yml
+  Y:
+    name: grib regional
+    T2: gts-b2.yml
+    A1: gts-c3.yml
+    ii: gts-d2.yml
+  Z:
+    name: grib national

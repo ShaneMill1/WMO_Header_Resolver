@@ -1,0 +1,57 @@
+# B4: # &table_b4
+  D:
+    grib: Depth
+    desc: Depth
+    type: TBD
+  E:
+    grib: Ice concentration
+    desc: Ice concentration
+    type: TBD
+  F:
+    grib: Ice thickness
+    desc: Ice thickness
+    type: TBD
+  G:
+    grib: Ice drift
+    desc: Ice drift
+    type: TBD
+  H:
+    grib: Ice growth
+    desc: Ice growth
+    type: TBD
+  I:
+    grib: Ice convergence
+    desc: Ice convergence/divergence
+    type: TBD
+  Q:
+    grib: Temperature anomaly
+    desc: Temperature anomaly
+    type: TBD
+  R:
+    grib: Depth anomaly
+    desc: Depth anomaly
+    type: TBD
+  S:
+    grib: Salinity
+    desc: Salinity
+    type: TBD
+  T:
+    grib: Temperature
+    desc: Temperature
+    type: TBD
+  U:
+    grib: Current component
+    desc: Current component
+    type: TBD
+  V:
+    grib: Not assigned
+    desc: Not assigned
+    type: TBD
+  W:
+    grib: Temperature warning
+    desc: Temperature warning
+    type: TBD
+  X:
+    grib: Mixed data values
+    desc: Mixed data values
+    type: TBD

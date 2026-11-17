@@ -1,0 +1,108 @@
+# SYNOP: &synop_tbl # '(AAXX|BBXX|OOXX)'
+  "AAXX":
+    index: synop_features
+    metadata: urn:wmo:md:us-noaa-nws:surface-weather-observations:synop
+    topic: weather/surface-based-observations/synop
+    desc: Surface Synoptic observations from FM 12 Synop messages
+  "BBXX":
+    index: ship_synop_features
+    metadata: urn:wmo:md:us-noaa-nws:surface-weather-observations:ship
+    topic: weather/surface-based-observations/ship
+    desc: Surface Synoptic observations from FM 13 Synop Ship messages
+  "OOXX":
+    index: synop_features
+    metadata: urn:wmo:md:us-noaa-nws:surface-weather-observations:synop
+    desc: Surface Synoptic observations from FM 14 Synop messages
+    topic: weather/surface-based-observations/synop
+
+# B1S: # &table_b1s
+  A:
+    surface: Aviation routine reports
+    desc: Aviation routine reports
+    type: FM 15 METAR
+    regex: '(METAR|SPECI)\s+(COR\s+)?(?P<id>\w{4})'
+    topic: data/core/weather/aviation/metar
+    metadata: urn:wmo:md:us-noaa-nws:surface-weather-observations:metar
+    index: metar_features
+  B:
+    surface: Radar reports
+    desc: Radar reports
+    type: part A FM 20 RADOB
+  C:
+    surface: Radar reports
+    desc: Radar reports
+    type: part B FM 20 RADOB
+  D:
+    surface: Radar reports
+    desc: Radar reports
+    type: parts A & B FM 20 RADOB
+  E:
+    surface: Seismic data
+    desc: Seismic data
+    type: SEISMIC
+  F:
+    surface: Atmospherics reports
+    desc: Atmospherics reports
+    type: FM 81 SFAZI/FM 82 SFLOC/FM83 SFAZU
+  G:
+    surface: Radiological data report
+    desc: Radiological data report
+    type: FM 22 RADREP
+  I:
+    surface: Intermediate synoptic hour
+    desc: Intermediate synoptic hour
+    type: FM 12 SYNOP/FM 13 SHIP/FM14 ??
+    regex: '(AAXX|BBXX|OOXX)'
+#    TBL: *synop_tbl
+  L:
+    surface: Table driven coded reports
+    desc: Table driven coded reports
+    type: FM ?? CREX
+  M:
+    surface: Main synoptic hour
+    desc: Main synoptic hour
+    type: FM 12 SYNOP/FM 13 SHIP
+    regex: '(AAXX|BBXX|OOXX)'
+#    TBL: *synop_tbl
+  N:
+    surface: Non-standard synoptic hour
+    desc: Non-standard synoptic hour
+    type: FM 12 SYNOP/FM 13 SHIP
+    regex: '(AAXX|BBXX|OOXX)'
+#    TBL: *synop_tbl
+  O:
+    surface: Oceanographic data
+    desc: Oceanographic data
+    type: FM 63 BATHY/FM 64 TESAC FM 65 WAVEOB/FM 62 TRACKOB
+  P:
+    surface: Special aviation weather reports
+    desc: Special aviation weather reports
+    type: FM 16 SPECI
+  R:
+    surface: Hydrological river reports
+    desc: Hydrological river reports
+    type: FM 67 HYDRA
+  S:
+    surface: Drifting buoy reports
+    desc: Drifting buoy reports
+    type: FM 18 DRIFTER
+  T:
+    surface: Sea ice
+    desc: Sea ice
+    type: text
+  U:
+    surface: Snow depth
+    desc: Snow depth
+    type: text
+  V:
+    surface: Lake ice
+    desc: Lake ice
+    type: text
+  X:
+    surface: Miscellaneous
+    desc: Miscellaneous
+    type: text
+  Z:
+    surface: Unknown A_SZFR01EUMS222019RRX
+    desc: Unknown A_SZFR01EUMS222019RRX
+    type: text

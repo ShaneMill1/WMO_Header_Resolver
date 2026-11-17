@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cirrus_wmo"
-version = "0.2.0"
+version = "0.3.0"
 description = "Resolve the WMO abbreviated heading for a weather dataset in an icechunk/zarr store."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -26,6 +26,8 @@ classifiers = [
 # only needed for the S3 registry loader and lives in the `s3` extra.
 dependencies = [
     "numpy>=2,<3",
+    # gts_decode: reads the vendored GTS designator tables (YAML).
+    "PyYAML>=6",
 ]
 
 [project.optional-dependencies]
@@ -73,7 +75,13 @@ where = ["src"]
 # build output, rebuilt locally by build_registry.py or fetched from S3 by
 # registry_source.py.
 [tool.setuptools.package-data]
-cirrus_wmo = ["registry/sources.json", "registry/rtma_urma_headers.json"]
+# registry/gts_tables: the GTS designator tables (+ sha256 manifest) used by
+# gts_decode to describe headings; small, and verified at load.
+cirrus_wmo = [
+    "registry/sources.json",
+    "registry/rtma_urma_headers.json",
+    "registry/gts_tables/*",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

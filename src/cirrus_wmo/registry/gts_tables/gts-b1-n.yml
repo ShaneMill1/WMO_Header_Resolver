@@ -1,0 +1,29 @@
+# B1N: # &table_b1n
+  G:
+    notice: Hydrological
+    desc: Hydrological
+    type: text
+  H:
+    notice: Marine
+    desc: Marine
+    type: text
+  N:
+    notice: Nuclear emergency response
+    desc: Nuclear emergency response
+    type: text
+  O:
+    notice: METNO
+    desc: METNO/WIFMA
+    type: text
+  P:
+    notice: Product generation delay
+    desc: Product generation delay
+    type: text
+  T:
+    notice: TEST MSG 
+    desc: TEST MSG [System related]
+    type: text
+  W:
+    notice: Warning related and
+    desc: Warning related and/or cancellation
+    type: text

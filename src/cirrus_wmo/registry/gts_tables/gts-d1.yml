@@ -1,0 +1,73 @@
+# D1: # &table_d1 # ii
+  "98":
+    depth: 0 #Surface
+  "96":
+    depth: 2.5
+  "94":
+    depth: 5.0
+  "92":
+    depth: 7.5
+  "90":
+    depth: 12.5
+  "88":
+    depth: 17.5
+  "86":
+    depth: 25.0
+  "84":
+    depth: 32.5
+  "82":
+    depth: 40.0
+  "80":
+    depth: 50.0
+  "78":
+    depth: 62.5
+  "76":
+    depth: 75.0
+  "74":
+    depth: 100
+  "72":
+    depth: 125
+  "70":
+    depth: 150
+  "68":
+    depth: 200
+  "66":
+    depth: 300
+  "64":
+    depth: 400
+  "62":
+    depth: 500
+  "60":
+    depth: 600
+  "58":
+    depth: 700
+  "56":
+    depth: 800
+  "54":
+    depth: 900
+  "52":
+    depth: 1000
+  "50":
+    depth: 1100
+  "48":
+    depth: 1200
+  "46":
+    depth: 1300
+  "44":
+    depth: 1400
+  "42":
+    depth: 1500
+  "40":
+    depth: 1750
+  "38":
+    depth: 2000
+  "36":
+    depth: 2500
+  "34":
+    depth: 3000
+  "32":
+    depth: 4000
+  "30":
+    depth: 5000
+  "01":
+    depth: -1

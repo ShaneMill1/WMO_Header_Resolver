@@ -1,0 +1,45 @@
+# C4: # &table_c4  # Reference Time
+  A:
+    temporal: 'Analysis (00 hour)'
+  L:
+    temporal: 84 hours forecast
+  B:
+    temporal: 6 hours forecast 
+  M:
+    temporal: 96 hours forecast
+  C:
+    temporal: 12 hours forecast 
+  N:
+    temporal: 108 hours forecast
+  D:
+    temporal: 18 hours forecasts 
+  O:
+    temporal: 120 hours forecast
+  E:
+    temporal: 24 hours forecast 
+  P:
+    temporal: 132 hours forecast
+  F:
+    temporal: 30 hours forecast 
+  Q:
+    temporal: 144 hours forecast
+  G:
+    temporal: 36 hours forecast 
+  R:
+    temporal: 156 hours forecast
+  H:
+    temporal: 42 hours forecast 
+  S:
+    temporal: 168 hours forecast
+  I:
+    temporal: 48 hours forecast 
+  T:
+    temporal: 10 days forecast
+  J:
+    temporal: 60 hours forecast 
+  U:
+    temporal: 15 days forecast
+  K:
+    temporal: 72 hours forecast 
+  V:
+    temporal: 30 days forecast

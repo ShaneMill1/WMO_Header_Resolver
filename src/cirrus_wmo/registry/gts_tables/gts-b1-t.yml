@@ -1,0 +1,37 @@
+# B1T: # &table_b1t
+  B:
+    satellite: Satellite orbit parameters
+    desc: Satellite orbit parameters
+    type: text
+  C:
+    satellite: Satellite cloud interpretations
+    desc: Satellite cloud interpretations
+    type: FM 85 SAREP
+  H:
+    satellite: Satellite remote upper-air soundings
+    desc: Satellite remote upper-air soundings
+    type: FM 86 SATEM
+  P:
+    satellite: Unkown A_TPIO10PGTW
+    desc: Unkown A_TPIO10PGTW
+    type: TBD
+  R:
+    satellite: Clear radiance obs
+    desc: Clear radiance obs
+    type: FM 87 SARAD
+  T:
+    satellite: Sea surface temperatures
+    desc: Sea surface temperatures
+    type: FM 88 SATOB
+  W:
+    satellite: Winds 
+    desc: Winds & cold temperatures
+    type: FM 88 SATOB
+  X:
+    satellite: Miscellaneous
+    desc: Miscellaneous
+    type: text
+  Y:
+    satellite: Radiance balance
+    desc: Radiance balance
+    type: FM 88 SATOB

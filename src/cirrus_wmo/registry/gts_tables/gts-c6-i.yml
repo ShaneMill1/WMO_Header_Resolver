@@ -1,0 +1,98 @@
+# C6I: T1="I": T2A1 
+  PI:
+    product: Satellte imagery data
+  PR:
+    product: Radar reports
+  PX:
+    product: Not defined
+  PZ:
+    product: Mixed data types
+  TA:
+    product: Administrative message
+  TB:
+    product: Service message
+  TR:
+    product: 'Request for data (inclusive of type)'
+  TX:
+    product: Other text messages of information
+  TZ:
+    product: Mixed text types
+  UA:
+    product: Single level aircraft reports
+  UB:
+    product: Single level balloon reports
+  UC:
+    product: Single level satellite derived reports
+  UD:
+    product: Dropsonde/dropwindsondes
+  UM:
+    product: Model derived sondes
+  UN:
+    product: Rocketsondes
+  UP:
+    product: Profilers
+  UR:
+    product: Radiance data
+  US:
+    product: Radiosondes/pibal reports
+  UT:
+    product: Satellite derived sondes
+  UX:
+    product: Other upper air reports
+  UZ:
+    product: Mixed upper air reports
+  SA:
+    product: Land based hourly reports
+  SC:
+    product: Climatic reports
+  SI:
+    product: Land intermediate synoptic reports
+  SM:
+    product: Land based main synoptic reports
+  SN:
+    product: Land based asynoptic intermediate reports
+  SP:
+    product: Land based hourly specials
+  SR:
+    product: Hydrologic reports
+  SS:
+    product: 'Floating platforms (ship, bouy, etc.)'
+  SX:
+    product: Other surface data
+  SZ:
+    product: Bulletins with mixed data type reports
+  OI:
+    product: Sea ice
+  OS:
+    product: Sea surface and below soundings
+  OT:
+    product: Sea surface temperature
+  OW:
+    product: Sea surface waves
+  OX:
+    product: Other sea environmetal
+  OZ:
+    product: Mixed collection of oceanographic types
+  NA:
+    product: Satellite data (AMSUA)
+    signature_descriptor: 310009
+  NB:
+    product: Satellite data (AMSUB)
+  NC:
+    product: CrIS (selected channels)
+  NH:
+    product: Satellite data (HIRS)
+  NI:
+    product: IRAS
+  NJ:
+    product: HIRAS
+  NK:
+    product: MWHS/MWHS-2
+  NM:
+    product: Satellite data (MHS)
+  NQ:
+    product: IASI (Principle component scores)
+  NS:
+    product: ATMS
+  NT:
+    product: MWTS/MWTS-2

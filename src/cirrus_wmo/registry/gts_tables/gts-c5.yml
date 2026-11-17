@@ -1,0 +1,53 @@
+# C5: # &table_c5  # Reference Time
+  A:
+    temporal: Analysis 00 hour
+  N:
+    temporal: 39 hours forecast
+  B:
+    temporal: 3 hours forecast
+  O:
+    temporal: 42 hours forecast
+  C:
+    temporal: 6 hours forecast
+  P:
+    temporal: 45 hours forecast
+  D:
+    temporal: 9 hours forecasts
+  Q:
+    temporal: 48 hours forecast
+  E:
+    temporal: 12 hours forecast
+  R:
+    temporal: 54 hours forecast 48+6
+  F:
+    temporal: 15 hours forecast
+  S:
+    temporal: 66 hours forecast +12
+  G:
+    temporal: 18 hours forecast
+  T:
+    temporal: 78 hours forecast
+  H:
+    temporal: 21 hours forecast
+  U:
+    temporal: 90 hours forecast
+  I:
+    temporal: 24 hours forecast
+  V:
+    temporal: 102 days forecast
+  J:
+    temporal: 27 hours forecast
+  W:
+    temporal: 114 days forecast
+  K:
+    temporal: 30 hours forecast
+  X:
+    temporal: 126 days forecast
+  L:
+    temporal: 33 hours forecast
+  Y:
+    temporal: 138 days forecast
+  M:
+    temporal: 36 hours forecast
+  Z:
+    temporal: 150 days forecast

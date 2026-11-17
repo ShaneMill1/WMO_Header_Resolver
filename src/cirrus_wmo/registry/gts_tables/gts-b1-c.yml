@@ -1,0 +1,33 @@
+# B1C: # &table_b1c
+  A:
+    climate: climatic anomalies
+    desc: climatic anomalies
+    type: text
+  D:
+    climate: Uknown A_CDUS27KZDC
+    desc: Uknown A_CDUS27KZDC
+    type: TBD
+  E:
+    climate: Monthly means upper air
+    desc: Monthly means upper air
+    type: FM 76 CLIMAT TEMP SHIP
+  H:
+    climate: Monthly means surface
+    desc: Monthly means surface
+    type: FM 72 CLIMAT SHIP
+  O:
+    climate: Monthly means ocean areas
+    desc: Monthly means ocean areas
+    type: FM 73 NACLI,CLINP,SPCLI,CLISA,INCLI
+  S:
+    climate: Monthly means surface
+    desc: Monthly means surface
+    type: FM 71 CLIMAT
+  U:
+    climate: Monthly means upper air
+    desc: Monthly means upper air
+    type: FM 75 CLIMAT TEMP
+  X:
+    climate: Unkown A_CXUS86KWBC
+    desc: Unkown A_CXUS86KWBC
+    type: TBD

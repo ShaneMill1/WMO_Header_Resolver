@@ -214,6 +214,11 @@ class StoreResult:
     source_ref: Optional[str] = None
     cccc_status: Optional[str] = None
     reasons: list = field(default_factory=list)
+    # The store data variables this result applies to. GRIB2 results apply to
+    # one variable; a radar result applies to its whole product/sweep group
+    # (e.g. ['DHC'] for an L3 product, every moment for an L2 sweep), whose
+    # variable names differ from the descriptive ``product`` label.
+    variables: list = field(default_factory=list)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -240,7 +245,8 @@ def _slug(*parts) -> str:
 
 
 def _header_result(ident_name, group, header: WMOHeader, *, level=None,
-                   level_units=None, lead=None, valid=None, store_id="") -> StoreResult:
+                   level_units=None, lead=None, valid=None, store_id="",
+                   variables=None) -> StoreResult:
     rid = _slug(store_id, group, ident_name, header.heading,
                 None if level is None else f"lvl{level}",
                 None if lead is None else f"f{lead}")
@@ -265,17 +271,19 @@ def _header_result(ident_name, group, header: WMOHeader, *, level=None,
         source_id=header.source_id,
         source_ref=header.source_ref,
         cccc_status=header.cccc_status,
+        variables=list(variables or []),
     )
 
 
 def _unresolved_result(ident_name, group, unresolved: Unresolved, *,
-                       store_id="") -> StoreResult:
+                       store_id="", variables=None) -> StoreResult:
     return StoreResult(
         id=_slug(store_id, group, ident_name, "unresolved"),
         resolved=False,
         product=ident_name,
         group=group,
         reasons=list(unresolved.reasons),
+        variables=list(variables or []),
     )
 
 
@@ -304,11 +312,15 @@ def _resolve_radar(dt, registry: Registry, store_id: str) -> Iterator[StoreResul
         ident = extract_radar_identity(ds, root)
         result = resolve_radar(ident, registry)
         name = ident.product_name or ident.short_name
+        # One radar result covers every data variable in its group.
+        variables = sorted(str(v) for v in ds.data_vars)
         if isinstance(result, Unresolved):
-            yield _unresolved_result(name, gpath, result, store_id=store_id)
+            yield _unresolved_result(name, gpath, result, store_id=store_id,
+                                     variables=variables)
         else:
             r = _header_result(name, gpath, result,
-                               valid=_iso(ident.scan_time), store_id=store_id)
+                               valid=_iso(ident.scan_time), store_id=store_id,
+                               variables=variables)
             r.description = result.description
             yield r
 
@@ -380,7 +392,8 @@ def _resolve_grib_cf(dt, registry: Registry, prefer_source: str,
 
             for lvl, lead in combos:
                 work.append({
-                    "src": src, "short_name": ident.short_name, "t": t,
+                    "src": src, "var": str(var_name),
+                    "short_name": ident.short_name, "t": t,
                     "lvl": lvl, "lead": lead,
                     "identity": {
                         "section3": ident.section3, "pdtn": ident.pdtn,
@@ -423,7 +436,8 @@ def _resolve_grib_cf(dt, registry: Registry, prefer_source: str,
         if isinstance(result, Unresolved):
             if short_name not in seen_unresolved:
                 seen_unresolved.add(short_name)
-                yield _unresolved_result(short_name, src, result, store_id=store_id)
+                yield _unresolved_result(short_name, src, result, store_id=store_id,
+                                         variables=[item["var"]])
             continue
         key = (result.heading, short_name, repr(item["lvl"]), repr(item["lead"]))
         if key in emitted:
@@ -431,7 +445,7 @@ def _resolve_grib_cf(dt, registry: Registry, prefer_source: str,
         emitted.add(key)
         yield _header_result(short_name, src, result, level=item["lvl"],
                              lead=item["lead"], valid=_iso(item["t"]),
-                             store_id=store_id)
+                             store_id=store_id, variables=[item["var"]])
 
 
 def _resolve_grib_array(dt, registry: Registry, domain, dataset_key, store_id,
@@ -466,7 +480,8 @@ def _resolve_grib_array(dt, registry: Registry, domain, dataset_key, store_id,
                         if ident.short_name not in seen_unresolved:
                             seen_unresolved.add(ident.short_name)
                             yield _unresolved_result(ident.short_name, src, result,
-                                                     store_id=store_id)
+                                                     store_id=store_id,
+                                                     variables=[str(var_name)])
                         continue
                     key = (result.heading, ident.short_name, repr(lvl), str(t))
                     if key in emitted:
@@ -474,7 +489,8 @@ def _resolve_grib_array(dt, registry: Registry, domain, dataset_key, store_id,
                     emitted.add(key)
                     yield _header_result(ident.short_name, src, result, level=lvl,
                                          level_units=ident.level_units, lead=lead,
-                                         valid=_iso(t), store_id=store_id)
+                                         valid=_iso(t), store_id=store_id,
+                                         variables=[str(var_name)])
 
 
 # ---------------------------------------------------------------------------

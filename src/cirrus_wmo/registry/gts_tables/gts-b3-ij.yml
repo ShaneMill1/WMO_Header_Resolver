@@ -1,0 +1,37 @@
+# B3: # &table_b3 # T1 is either I or J
+  N:
+    bufr: Satellite BUFR
+    desc: Satellite BUFR
+    type: bufr
+  O:
+    bufr: Oceanographic
+    desc: Oceanographic/limnographic water properties
+    type: TBD
+  P:
+    bufr: Pictorial
+    desc: Pictorial
+    type: TBD
+  R:
+    bufr: Unkown IRVA02 EUMG 261930 BUFR
+    desc: Unkown IRVA02 EUMG 261930 BUFR
+    type: application/x-bufr
+  S:
+    bufr: Surface
+    desc: Surface/sea level
+    type: TBD
+  T:
+    bufr: Text plain language information
+    desc: Text plain language information
+    type: TBD
+  U:
+    bufr: Upper air
+    desc: Upper air
+    type: TBD
+  X:
+    bufr: Other data types
+    desc: Other data types
+    type: TBD
+  Z:
+    bufr: Mixed data types
+    desc: Mixed data types
+    type: TBD

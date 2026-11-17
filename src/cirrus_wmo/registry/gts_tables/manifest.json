@@ -1,0 +1,47 @@
+{
+  "id": "wis2-node-gts-tables",
+  "purpose": "Reference tables used ONLY to decode and annotate WMO abbreviated headings (TTAAii) into human-readable parts. They are never used to select or change a heading.",
+  "source": {
+    "project": "wis2-node (NWS NCO/NEC cloud-applications/wis)",
+    "repo": "https://vlab.noaa.gov/gitlab-licensed/NWS/Systems/NCO/NEC/cloud-applications/wis/wis2-node.git",
+    "path": "config/table, config/cccc",
+    "commit": "39fc90c274eb92ef150486ba828bc1997b07ed76",
+    "vendored_on": "2026-11-17"
+  },
+  "files_sha256": {
+    "CCCC-Station.csv": "6cceb90f11a93b182793aad4655ade02ad8809f511eec3537e3b9df2a729ba3d",
+    "gts-a.yml": "613d62a061f632dd0a6ed55d31fbb7f981ca7121c698e1d5799e6ad04bbe10f2",
+    "gts-b1-a.yml": "d417f8d543ea3d1b843d7707fa90db268e997865bf786359f8b8abc7c076b30e",
+    "gts-b1-c.yml": "92e2c692b7d0981ff67bad78b425a903fe4b39d5fa6f02f80f615d6d0786f441",
+    "gts-b1-f.yml": "5d0bcb1853cf4601d5feacc536481272f14e5259e2e3f20245409e8a622c0168",
+    "gts-b1-n.yml": "0337e7f5043c359de40bd8f48254020bf69df1843909185553b25f620ac91427",
+    "gts-b1-s.yml": "bdf6af2362bd6c4f42e99c3b9387200522c7f5f47db5cd534c92c235e5cff9c3",
+    "gts-b1-t.yml": "c1ca8dff67cfb3d53577060a9b9ba4163efa8588267822a6690680bdf2cdb3d0",
+    "gts-b1-u.yml": "59082de941c8c91be2493571a9e326d4998beec487dcb12b36f2f0ab30b86e0b",
+    "gts-b1-w.yml": "eae15131eebaf608f9cf0679ea292b2b413965ff13595d6b05851e572ce9a9b2",
+    "gts-b2.yml": "56f1c806b1ef7a0d0ad7ee51a6705444afb319494598c8e7b405391cc968a143",
+    "gts-b3-ij.yml": "add213a0ba88c33c0349b9a6bacb9c0d2fa560878018b61832d135399811ac3b",
+    "gts-b4.yml": "21a325ced73d90f90a58ed7a5e9ee07352de8b553a6c7e5f1272f05e42db8546",
+    "gts-b5.yml": "b67ee35812a948ad0ee6896b5db8ce1d053f7d9afed1f7e5eb26ca633e98bde4",
+    "gts-b7-mesg.yml": "a703056f84d13d7a6c85703baf83ea9e61046c2bc11037eab0b4d66b062f5b24",
+    "gts-c1.yml": "a6452e94153afc31e1abbe6440bb83abe31b37225b24cc1764873ab313152d17",
+    "gts-c2.yml": "eb893e664ce06ca17955e5c8cb4a1c1d35e0722fa6ab5ecb261a499f47e1aa2b",
+    "gts-c3.yml": "c1739c3064e7429efd800ecf5cb58620d012f3860b6b165547efea0ecf8b6594",
+    "gts-c4.yml": "f57b9b64c6f44546ad815572f822a4d997d1f7ea739a946a6bb0412012f22bde",
+    "gts-c5.yml": "dfadb50c250c51f1b9ca13cb69ad8ff1d31944f4f9cd1e17bd385c3e959ee348",
+    "gts-c6-i.yml": "99a18d648912341d69a970ae622c2a3d80d5a2c4b9182f50190b1ef52b49b164",
+    "gts-c6-j.yml": "0b8526c6c8b19aa1632d4828f1c0da819d5b1e9e07db0da5cb65a230aea303a1",
+    "gts-d1.yml": "fbe0d51bab38403bcd0a4f8df6087ba408a078a9f0b0d30b48fd385b8e3c91c0",
+    "gts-d2.yml": "c439b58d7edd46e9f9e7e17c3b66dde8cae0f6515884c58b15206ebbd73f13c9",
+    "gts-d3-fa.yml": "b2502378cd1d512a2bb856e0529fa8581c39f4552ac33cc1adec5ac5957cc9aa",
+    "gts-d3-ua.yml": "99d545cc5f620f4d0e734a560a69d2e481ecb2877cf85198f30cd405c5a8e63b"
+  },
+  "caveats": [
+    "Transcribed by the wis2-node maintainers from the WMO Manual on the GTS. The manual edition is not recorded and the transcription has not been independently verified against it.",
+    "Meanings are the generic WMO designator tables. National allocations can use a designator differently: the HRRR parm file assigns 'DPT 500 mb' to YACA50, whose T2 'A' reads as 'Radar data' in Table B2. The authoritative assignment for a product is always the registry record it traces to.",
+    "gts-a.yml has no entry for T1='L' (used by RTMA/URMA headings) and lists no A2 table for T1='Y'; those parts are reported as undefined, not guessed.",
+    "gts-b6.yml (T1='P','Q') is referenced by gts-a.yml but does not exist in the source repository.",
+    "'topic', 'metadata' and 'index' fields are wis2-node project mappings (WIS2 topic hierarchy, WCMP2 metadata URN, OpenSearch index), not WMO authority.",
+    "Unverified against the WMO Manual on the GTS: Table D2 reads ii=52 and ii=57 as 520 and 570 hPa, while NCEP GFS parm records use those codes for 525 mb and 575 mb levels (check_headings reports 1200 such headings)."
+  ]
+}

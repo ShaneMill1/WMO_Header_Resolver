@@ -1,0 +1,77 @@
+# B5: # &table_b5
+  A:
+    satimage: Unkown A_EAJM88KWBJ
+    desc: Unkown A_EAJM88KWBJ
+    type: TBD
+  B:
+    satimage: Unkown A_EBJM88KWBJ
+    desc: Unkown A_EBJM88KWBJ
+    type: TBD
+  C:
+    satimage: Cloud top temperature
+    desc: Cloud top temperature
+    type: TBD
+  F:
+    satimage: Fog
+    desc: Fog
+    type: TBD
+  I:
+    satimage: Infrared range
+    desc: Infrared range
+    type: TBD
+  J:
+    satimage: Unkown A_EJJM88KWBJ
+    desc: Unkown A_EJJM88KWBJ
+    type: TBD
+  K:
+    satimage: Unkown A_EKJL88KWBJ
+    desc: Unkown A_EKJL88KWBJ
+    type: TBD
+  L:
+    satimage: Unkown A_ELJL88KWBJ
+    desc: Unkown A_ELJL88KWBJ
+    type: TBD
+  M:
+    satimage: Unkown A_EMJK88KWBJ
+    desc: Unkown A_EMJK88KWBJ
+    type: TBD
+  N:
+    satimage: Unkown A_ENJL88KWBJ
+    desc: Unkown A_ENJL88KWBJ
+    type: TBD
+  O:
+    satimage: Unkown A_EOJB88KWBJ
+    desc: Unkown A_EOJB88KWBJ
+    type: TBD
+  P:
+    satimage: Unkown A_ERJL88KWBJ
+    desc: Unkown A_ERJL88KWBJ
+    type: TBD
+  Q:
+    satimage: Unkown A_EQJL88KWBJ
+    desc: Unkown A_EQJL88KWBJ
+    type: TBD
+  R:
+    satimage: Unkown  A_ERJL88KWBJ
+    desc: Unkown  A_ERJL88KWBJ
+    type: TBD
+  S:
+    satimage: Surface temperature
+    desc: Surface temperature
+    type: TBD
+  V:
+    satimage: Visible range
+    desc: Visible range
+    type: TBD
+  W:
+    satimage: Water vapor
+    desc: Water vapor
+    type: TBD
+  Y:
+    satimage: User specified
+    desc: User specified
+    type: TBD
+  Z:
+    satimage: Unspecified
+    desc: Unspecified
+    type: TBD

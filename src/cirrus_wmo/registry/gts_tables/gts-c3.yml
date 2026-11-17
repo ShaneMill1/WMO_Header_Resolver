@@ -1,0 +1,41 @@
+# C3: # &table_c3  # Geographical Area
+  A:
+    geopoint: 0 - 90W northern hemisphere
+  B:
+    geopoint: 90W - 180 northern hemisphere
+  C:
+    geopoint: 180 - 90E northern hemisphere
+  D:
+    geopoint: 90E - 0 northern hemisphere
+  E:
+    geopoint: 0 - 90W tropical belt
+  F:
+    geopoint: 90W - 180 tropical belt
+  G:
+    geopoint: 180 - 90E tropical belt
+  H:
+    geopoint: 90E - 0 tropical belt
+  I:
+    geopoint: 0 - 90W southern hemisphere
+  J:
+    geopoint: 90W - 180 southern hemisphere
+  K:
+    geopoint: 180 - 90E southern hemisphere
+  L:
+    geopoint: 90E - 0 southern hemisphere
+  M:
+    geopoint: Lower left 10S 100E/upper right 70N 110W
+  N:
+    geopoint: Northern hemisphere
+  P:
+    geopoint: Area between 64.69N - 136.76W, 55.61N - 13.43W 64.69N - 156.76W, 55.61N - 33.43W
+  S:
+    geopoint: Southern hemisphere
+  T:
+    geopoint: 45W - 180 northern hemisphere
+  U:
+    geopoint: Area between 21.0N - 128.1W, 36.0N - 130.9W 21.1N - 113.0W, 36.2N - 110.5W
+  V:
+    geopoint: Area between 30.3N - 83.7W, 51.0N - 68.9W 19.8N - 64.5W, 33.3N - 47.1W
+  X:
+    geopoint: Global Area 

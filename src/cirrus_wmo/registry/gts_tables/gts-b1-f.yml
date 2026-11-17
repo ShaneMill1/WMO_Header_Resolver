@@ -1,0 +1,140 @@
+# B1F: # &table_b1f
+  A:
+    forecast: Aviation area GAMET advisories
+    desc: Aviation area GAMET advisories
+    type: FM 53 ARFOR/text
+    topic: weather/prediction/forecast/short-range/deterministic/limited-area
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:short-range:deterministic:limited-area
+    index: short_deterministic_limited
+  B:
+    forecast: Upper winds 
+    desc: Upper winds & temperatures
+    type: FM 50 WINTEM
+    topic: weather/prediction/forecast/short-range/deterministic/limited-area
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:short-range:deterministic:limited-area
+    index: short_deterministic_limited
+  C:
+    forecast: Aerodrome VT 
+    desc: Aerodrome VT > 12 hours
+    type: FM 51 TAF
+    topic: weather/aviation/taf
+    metadata: urn:wmo:md:us-noaa-nws:weather:aviation:taf
+    index: aerodrome_taf_forecast
+  D:
+    forecast: Radiological trajectory dose
+    desc: Radiological trajectory dose
+    type: FM 57 RADOF
+  E:
+    forecast: Extended
+    desc: Extended
+    type: text
+    topic: weather/prediction/forecast/medium-range/deterministic/limited-area
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:medium-range:deterministic:limited-area
+    index: medium_deterministic_limited
+  F:
+    forecast: Shipping
+    desc: Shipping
+    type: FM 46 IAC FLEET
+  G:
+    forecast: Hydrological
+    desc: Hydrological
+    type: FM 68 HYFOR
+    topic: hydrology/experimental/prediction/forecast/water-level/stream
+    metadata: urn:wmo:md:us-noaa-nws:hydrology:surface-based-observations:water-quantity:stream
+    index: surface_water_quantity
+  H:
+    forecast: Upper air thickness
+    desc: Upper air thickness
+    type: text
+  I:
+    forecast: Iceberg
+    desc: Iceberg
+    type: text
+    topic: weather/maritime-safety-information/sea-ice-information
+    metadata: urn:wmo:md:us-noaa-nws:maritime-safety-information/sea-ice-information
+    index: sea_ice_icebergs
+  J:
+    forecast: Radio warning service and IUWDS data
+    desc: Radio warning service and IUWDS data
+    type: text
+  K:
+    forecast: Tropical cyclone advisories
+    desc: Tropical cyclone advisories
+    type: text
+    topic: weather/prediction/forecast/medium-range/probabilistic/trajectory
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:medium-range:probabilistic-trajectory
+    index: medium_probabilistic_trajectory
+  L:
+    forecast: Local
+    desc: Local/area
+    type: text
+  M:
+    forecast: Temperature extremes
+    desc: Temperature extremes
+    type: text
+    topic: weather/prediction/forecast/medium-range/probabilistic/limited-area
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:medium-range:probabilistic:limited-area
+    index: medium_probabilistic_extreme_temp
+  N:
+    forecast: Fire Weather Advisory
+    desc: Fire Weather Advisory
+    type: Text
+  O:
+    forecast: Guidance
+    desc: Guidance
+    type: text
+    topic: weather/prediction/forecast/medium-range/deterministic/limited-area
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:medium-range:deterministic:limited-area
+    index: medium_deterministic_limited
+  P:
+    forecast: Public
+    desc: Public
+    type: text
+    topic: medium_deterministic_limited
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:short-range:deterministic:limited-area
+    index: short_deterministic_limited
+  Q:
+    forecast: Other shipping
+    desc: Other shipping
+    type: text
+  R:
+    forecast: Aviation route
+    desc: Aviation route
+    type: FM 54 ROFOR
+  S:
+    forecast: Surface
+    desc: Surface
+    type: FM 45 IAC/FM 46 IAC FLEET
+    topic: weather/prediction/forecast/short-range/deterministic/limited-area
+    metadata: urn:wmo:md:us-noaa-nws:weather:prediction:forecast:medium-range:deterministic:limited-area
+    index: medium_deterministic_limited
+  T:
+    forecast: Aerodrome
+    desc: Aerodrome
+    type: VT > 12 hours FM 51 TAF
+    topic: weather/aviation/taf
+    metadata: urn:wmo:md:us-noaa-nws:weather:aviation:taf
+    index: aerodrome_taf_forecast
+  U:
+    forecast: Upper air
+    desc: Upper air
+    type: FM 45 IAC
+  V:
+    forecast: Volcanic ash advisories
+    desc: Volcanic ash advisories
+    type: text
+    topic: atmospheric-composition/advisories-warnings/volcanic-activity
+    metadata: urn:wmo:md:us-noaa-nws:atmospheric-composition:advisories-warnings/volcanic-activity
+    index: volcano_activity
+  W:
+    forecast: Winter sports
+    desc: Winter sports
+    type: text
+  X:
+    forecast: Miscellaneous
+    desc: Miscellaneous
+    type: text
+  Z:
+    forecast: Shipping area
+    desc: Shipping area
+    type: FM 61 MAFOR

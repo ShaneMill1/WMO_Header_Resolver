@@ -1,0 +1,199 @@
+# D3UA: # &table_d3ua # ii
+  "01":
+    type: "Routine aircraft reports ICAO AIREP"
+  "02":
+    type: "Routine aircraft reports ICAO AIREP"
+  "03":
+    type: "Routine aircraft reports ICAO AIREP"
+  "04":
+    type: "Routine aircraft reports ICAO AIREP"
+  "05":
+    type: "Routine aircraft reports ICAO AIREP"
+  "06":
+    type: "Routine aircraft reports ICAO AIREP"
+  "07":
+    type: "Routine aircraft reports ICAO AIREP"
+  "08":
+    type: "Routine aircraft reports ICAO AIREP"
+  "09":
+    type: "Routine aircraft reports ICAO AIREP"
+  "10":
+    type: "Routine aircraft reports ICAO AIREP"
+  "11":
+    type: "Routine aircraft reports ICAO AIREP"
+  "12":
+    type: "Routine aircraft reports ICAO AIREP"
+  "13":
+    type: "Routine aircraft reports ICAO AIREP"
+  "14":
+    type: "Routine aircraft reports ICAO AIREP"
+  "15":
+    type: "Routine aircraft reports ICAO AIREP"
+  "16":
+    type: "Routine aircraft reports ICAO AIREP"
+  "17":
+    type: "Routine aircraft reports ICAO AIREP"
+  "18":
+    type: "Routine aircraft reports ICAO AIREP"
+  "19":
+    type: "Routine aircraft reports ICAO AIREP"
+  "20":
+    type: "Routine aircraft reports ICAO AIREP"
+  "21":
+    type: "Routine aircraft reports ICAO AIREP"
+  "22":
+    type: "Routine aircraft reports ICAO AIREP"
+  "23":
+    type: "Routine aircraft reports ICAO AIREP"
+  "24":
+    type: "Routine aircraft reports ICAO AIREP"
+  "25":
+    type: "Routine aircraft reports ICAO AIREP"
+  "26":
+    type: "Routine aircraft reports ICAO AIREP"
+  "27":
+    type: "Routine aircraft reports ICAO AIREP"
+  "28":
+    type: "Routine aircraft reports ICAO AIREP"
+  "29":
+    type: "Routine aircraft reports ICAO AIREP"
+  "30":
+    type: "Routine aircraft reports ICAO AIREP"
+  "31":
+    type: "Routine aircraft reports ICAO AIREP"
+  "32":
+    type: "Routine aircraft reports ICAO AIREP"
+  "33":
+    type: "Routine aircraft reports ICAO AIREP"
+  "34":
+    type: "Routine aircraft reports ICAO AIREP"
+  "35":
+    type: "Routine aircraft reports ICAO AIREP"
+  "36":
+    type: "Routine aircraft reports ICAO AIREP"
+  "37":
+    type: "Routine aircraft reports ICAO AIREP"
+  "38":
+    type: "Routine aircraft reports ICAO AIREP"
+  "39":
+    type: "Routine aircraft reports ICAO AIREP"
+  "40":
+    type: "Routine aircraft reports ICAO AIREP"
+  "41":
+    type: "Routine aircraft reports ICAO AIREP"
+  "42":
+    type: "Routine aircraft reports ICAO AIREP"
+  "43":
+    type: "Routine aircraft reports ICAO AIREP"
+  "44":
+    type: "Routine aircraft reports ICAO AIREP"
+  "45":
+    type: "Routine aircraft reports ICAO AIREP"
+  "46":
+    type: "Routine aircraft reports ICAO AIREP"
+  "47":
+    type: "Routine aircraft reports ICAO AIREP"
+  "48":
+    type: "Routine aircraft reports ICAO AIREP"
+  "49":
+    type: "Routine aircraft reports ICAO AIREP"
+  "50":
+    type: "Routine aircraft reports ICAO AIREP"
+  "51":
+    type: "Routine aircraft reports ICAO AIREP"
+  "52":
+    type: "Routine aircraft reports ICAO AIREP"
+  "53":
+    type: "Routine aircraft reports ICAO AIREP"
+  "54":
+    type: "Routine aircraft reports ICAO AIREP"
+  "55":
+    type: "Routine aircraft reports ICAO AIREP"
+  "56":
+    type: "Routine aircraft reports ICAO AIREP"
+  "57":
+    type: "Routine aircraft reports ICAO AIREP"
+  "58":
+    type: "Routine aircraft reports ICAO AIREP"
+  "59":
+    type: "Routine aircraft reports ICAO AIREP"
+  "60":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "61":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "62":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "63":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "64":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "65":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "66":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "67":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "68":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "69":
+    type: "Special aircraft reports, except for volcanic ash ICAO AIREP"
+  "70":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "71":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "72":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "73":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "74":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "75":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "76":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "77":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "78":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "79":
+    type: "Special aircraft reports, related to volcanic ash ICAO AIREP"
+  "80":
+    type: "Routine aircraft reports ICAO AIREP"
+  "81":
+    type: "Routine aircraft reports ICAO AIREP"
+  "82":
+    type: "Routine aircraft reports ICAO AIREP"
+  "83":
+    type: "Routine aircraft reports ICAO AIREP"
+  "84":
+    type: "Routine aircraft reports ICAO AIREP"
+  "85":
+    type: "Routine aircraft reports ICAO AIREP"
+  "86":
+    type: "Routine aircraft reports ICAO AIREP"
+  "87":
+    type: "Routine aircraft reports ICAO AIREP"
+  "88":
+    type: "Routine aircraft reports ICAO AIREP"
+  "89":
+    type: "Routine aircraft reports ICAO AIREP"
+  "90":
+    type: "Routine aircraft reports ICAO AIREP"
+  "91":
+    type: "Routine aircraft reports ICAO AIREP"
+  "92":
+    type: "Routine aircraft reports ICAO AIREP"
+  "93":
+    type: "Routine aircraft reports ICAO AIREP"
+  "94":
+    type: "Routine aircraft reports ICAO AIREP"
+  "95":
+    type: "Routine aircraft reports ICAO AIREP"
+  "96":
+    type: "Routine aircraft reports ICAO AIREP"
+  "97":
+    type: "Routine aircraft reports ICAO AIREP"
+  "98":
+    type: "Routine aircraft reports ICAO AIREP"
+  "99":
+    type: "Routine aircraft reports ICAO AIREP"

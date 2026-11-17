@@ -1,0 +1,49 @@
+# B1A: # &table_b1a
+  C:
+    analysis: cyclone
+    desc: cyclone
+    type: text
+  D:
+    analysis: Unkown A_ADMN75KWBC
+    desc: Unkown A_ADMN75KWBC
+    type: TBD
+  E:
+    analysis: Unkown A_AEUS74KHGX
+    desc: Unkown A_AEUS74KHGX
+    type: TBD
+  G:
+    analysis: hydro marine
+    desc: hydro marine
+    type: text
+  H:
+    analysis: thickness
+    desc: thickness
+    type: text
+  I:
+    analysis: ice
+    desc: ice
+    type: fm44 icean
+  O:
+    analysis: ozone layer
+    desc: ozone layer
+    type: text
+  R:
+    analysis: radar
+    desc: radar
+    type: text
+  S:
+    analysis: surface
+    desc: surface
+    type: fm45 iac, fm46 iac fleet
+  U:
+    analysis: upper air
+    desc: upper air
+    type: fm45 iac
+  W:
+    analysis: weather summary
+    desc: weather summary
+    type: text
+  X:
+    analysis: misc
+    desc: misc
+    type: text
